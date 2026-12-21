@@ -64,3 +64,10 @@ case  12
 ```
 
 Two expected failures: no local Git history yet and only one actual dated prompt entry. Do not invent entries or commits. Pair reviews before committing P00.
+
+## 2026-12-21 P01 spine
+
+Prompt: Read AGENTS.md, context/PLAN.md and prompts/P01_spine.md. Carry out only phase P01. Run the required tests, report the results and stop before committing.
+Door: Codex workspace with PowerShell.
+Goal: Verify the card spans, sentences and claims while preserving the placeholder scenes.
+Result: P01 vectors and card comparison PASS. Full probe 10/12, checks 3 and 4 pending. Updated plan, prompt record and evidence only. Pair review pending.

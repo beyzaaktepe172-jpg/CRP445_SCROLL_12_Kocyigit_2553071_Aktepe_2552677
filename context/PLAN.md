@@ -14,7 +14,7 @@ One unchecked box per phase. The first unchecked box is the current phase, and
 ## The twelve phases
 
 - [x] **P00 setup** — SETUP_PROMPT.md authored, interview answered, scaffold approved
-- [ ] **P01 spine** — `story.json` with six beats and one claim; no pixels
+- [ ] **P01 spine** — verify six beats, one anchor and two supporting claims. Preserve placeholders.
 - [ ] **P02 stage** — one pinned stage, one scroll driver, six scenes, plain shapes
 - [ ] **P03 data** — every numeral bound to a claim; audit empty
 - [ ] **P04 type** — scale, measure, weight, one accent colour
@@ -39,14 +39,13 @@ A gate is `PASS` only when you ran it and saw it pass. `NOT_RUN` is honest.
 
 ## Status
 
-P00 scaffold approved and prepared; first driver unresolved. Pair review and P00 commit are pending. P01–P11 gates are NOT_RUN.
+P00 committed at `87de78b`. P01 vectors and card comparison PASS. Full probe 10/12 (checks 3 and 4 failed). Pair review pending. First driver unresolved. P02–P11 gates are NOT_RUN.
 
 ## Next action
 
 <!-- One sentence. What the next session should do, and in which folder. -->
 
-`P01`: author `story.json` for this card from `reference/case_12.json` and the
-starter's shape. Six beats, one claim, no scenes yet.
+Review the P01 evidence and diff together. The other student should rerun the vectors before committing.
 
 ## Risks, in the order they will bite
 
