@@ -1,0 +1,70 @@
+# docs/TEAM.md
+
+<!--
+WHO DID WHAT. Two names, two roles, and the rotation. The marker reads this to
+check that both members worked on both halves, and that the demo is not one
+person's performance.
+-->
+
+## Members
+
+| | name | student ID | GitHub handle |
+|---|---|---|---|
+| A | Ece Koçyiğit | 2553071 | zecekocyigit |
+| B | Beyza Aktepe | 2552677 | not yet confirmed |
+
+First driver and reviewer: pending team decision; no roles or tool use claimed in advance.
+
+## Roles
+
+| phase | driver (writes) | reviewer (reads the diff) |
+|---|---|---|
+| P00 setup | | |
+| P01 spine | | |
+| P02 stage | | |
+| P03 data | | |
+| P04 type | | |
+| P05 motion | | |
+| P06 craft | | |
+| P07 claim check | | |
+| P08 performance | | |
+| P09 accessibility | | |
+| P10 harden | | |
+| P11 package | | |
+
+The rotation is not a formality: the person who did **not** write a phase runs
+its gate. If both names are on every phase and neither reviewed, say so honestly
+--- the reviewer column being empty is a finding the marker will ask about.
+
+## Planned doors
+
+Codex CLI is agreed for development. A second door and phase rotation still need confirmation. This P00 interview and scaffold were prepared in ChatGPT with a connected workspace; do not count this as CLI use.
+
+## Doors used
+
+| door | phases | which agent tool |
+|---|---|---|
+| IDE | | |
+| CLI | | |
+| app | | |
+
+At least two doors, each for at least three phases. Write the phases, not the
+word "yes".
+
+## The demo
+
+| part | who speaks |
+|---|---|
+| the argument, in ninety seconds | |
+| the live edit | |
+| the questions | |
+
+## What each of us can explain without notes
+
+| topic | A | B |
+|---|---|---|
+| why the claim is load-bearing | | |
+| how `resolve()` decides the beat | | |
+| where the reduced-motion route comes from | | |
+| what check nine actually reads | | |
+| the one decision we rejected | | |

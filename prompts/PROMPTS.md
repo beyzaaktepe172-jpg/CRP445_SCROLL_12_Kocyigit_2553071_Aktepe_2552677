@@ -1,0 +1,66 @@
+# Prompt record
+
+## 2026-12-21 P00 setup
+
+Prompt: user requested P00, approved after the interview.
+Door: ChatGPT connected workspace (not claimed as CLI).
+Asked for: scaffold only, Type 12.
+Changed: chose a scaled section, omitted building facades, agreed a width boundary and rejection rule.
+Result: scaffold prepared; test results recorded below.
+
+## Interview record — 2026-12-21
+
+1. **Team:** Ece Koçyiğit (2553071) and Beyza Aktepe (2552677). First driver: undecided; team role assignment is blocked until they agree.
+2. **Tool:** Codex CLI (terminal) agreed for development. Second door not yet selected; at least two doors must each be used for three phases. Actual P00: ChatGPT with a connected workspace.
+3. **Claim:** The fact that 68% of the street width is allocated to moving vehicles shows that cars are prioritized over other street users. We want to explore how changing this distribution could create more space for pedestrians and other uses.
+4. **Dataset:** We will use the street width and moving-lane width from the story card, calculate the remaining width and explore alternative allocations. The individual ten-street observations and their mode shares are not supplied; do not invent them. The remaining width is not necessarily all pavement.
+5. **Scene:** Draw a scaled street section with visible kerb lines and a draggable allocation bar. Show how reducing vehicle width makes more room for other uses. Omit building facades and unnecessary surroundings. Include a scale bar.
+6. **Boundary:** Input: vehicle allocation 0 m. Expected: all 18 m remains available for other uses; total width stays 18 m. Independent check: arithmetic and a scale-bar measurement. This is a hypothetical model test, not a design recommendation.
+7. **Rejection:** Refuse a negative vehicle width or a width exceeding the total. Show an error and retain the last valid section.
+8. **Counter-argument:** A transport planner might argue that reallocating road space causes congestion. But narrowing the road can be a conscious choice to discourage private car use and encourage alternatives. The goal is not to maximize vehicle capacity but to share the street more fairly; the width-only model cannot predict actual traffic outcomes.
+
+Scaffold approved in conversation. First driver remains undecided.
+
+Future entries: record prompt, door, goal, result and changes before/after each phase. Do not invent completed phases.
+
+### Actual P00 verification
+
+```
+
+Case 12 — Street Width Is a Policy
+──────────────────────────────────────────────────────────────────
+PASS  progress 0     → beat 0  Cold open   (card says 0)
+PASS  progress 0.63  → beat 3  The number   (card says 3)
+PASS  progress 1     → beat 5  Coda   (card says 5)
+──────────────────────────────────────────────────────────────────
+PASS  beat index never moves backwards across 1001 probes
+PASS  resolve() is identical when called twice
+PASS  anchor "street.vehicle_share" matches the card "street.vehicle_share"
+PASS  claims audit
+──────────────────────────────────────────────────────────────────
+All vectors pass.
+
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+
+CRP445 — The Long Scroll · repository probe
+path  /workspace/scratch/d0e899386e68/CRP445_SCROLL_12_Kocyigit_2553071_Aktepe_2552677
+case  12
+────────────────────────────────────────────────────────────────────────
+  1  PASS  repository folder name                           case 12
+  2  PASS  required files                                   18 files present
+  3  FAIL  at least five commits                            0 commits
+  4  FAIL  PROMPTS.md has dated entries                     1 dated entries
+  5  PASS  context and evidence files have content          all eight files carry real text
+  6  PASS  story.json validates and covers the scroll       6 beats, 3 claims
+  7  PASS  the engine is deterministic                      8 probes stable
+  8  PASS  the card vectors resolve                         3 vectors match case 12
+  9  PASS  every claim has a value, unit and source         3 claims carry a source
+ 10  PASS  reduced motion keeps the argument                reduced-motion block and text route present
+ 11  PASS  no remote runtime dependency                     no remote URLs in code or markup
+ 12  PASS  asset budget and basic accessibility             40 kB of source
+────────────────────────────────────────────────────────────────────────
+2 check(s) failed.
+```
+
+Two expected failures: no local Git history yet and only one actual dated prompt entry. Do not invent entries or commits. Pair reviews before committing P00.

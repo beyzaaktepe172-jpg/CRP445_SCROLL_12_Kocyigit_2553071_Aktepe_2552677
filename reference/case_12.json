@@ -1,0 +1,92 @@
+{
+  "case": "12",
+  "title": "Street Width Is a Policy",
+  "family": "Cities and movement",
+  "question": "Who is the street actually for?",
+  "port": 5412,
+  "anchor": "street.vehicle_share",
+  "anchor_claim": "68 %",
+  "anchor_digits": 0,
+  "anchor_label": "share of street width for vehicles",
+  "derived": [
+    {
+      "key": "street.row_m",
+      "label": "right-of-way width",
+      "value": 18.0,
+      "unit": "m",
+      "digits": 1,
+      "beat": 1,
+      "source": "Measured kerb to kerb, ten streets"
+    },
+    {
+      "key": "street.lane_m",
+      "label": "moving lane width",
+      "value": 12.2,
+      "unit": "m",
+      "digits": 1,
+      "beat": 2,
+      "source": "Measured cross-section"
+    }
+  ],
+  "dataset": "Right-of-way sections from ten streets, measured kerb to kerb, with mode share.",
+  "beats": [
+    {
+      "name": "Cold open",
+      "share": 0.14,
+      "start": 0.0,
+      "end": 0.14,
+      "line": "One street, measured, at eight in the morning."
+    },
+    {
+      "name": "The section",
+      "share": 0.19,
+      "start": 0.14,
+      "end": 0.33,
+      "line": "Kerb to kerb, in metres, nothing hidden."
+    },
+    {
+      "name": "The budget",
+      "share": 0.18,
+      "start": 0.33,
+      "end": 0.51,
+      "line": "Width is allocated before anybody argues."
+    },
+    {
+      "name": "The number",
+      "share": 0.17,
+      "start": 0.51,
+      "end": 0.68,
+      "line": "Sixty-eight per cent to the moving lane."
+    },
+    {
+      "name": "The trade",
+      "share": 0.18,
+      "start": 0.68,
+      "end": 0.86,
+      "line": "Give a metre back. Show what changes."
+    },
+    {
+      "name": "Coda",
+      "share": 0.14,
+      "start": 0.86,
+      "end": 1.0,
+      "line": "Nobody decided this street. It accumulated."
+    }
+  ],
+  "vectors": [
+    [
+      0.0,
+      0
+    ],
+    [
+      0.63,
+      3
+    ],
+    [
+      1.0,
+      5
+    ]
+  ],
+  "legal_scene": "A scaled section, drawn once, with a draggable allocation bar.",
+  "trap": "Drawing the section without the kerb line, so the numbers cannot be checked."
+}

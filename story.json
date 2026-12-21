@@ -1,0 +1,118 @@
+{
+  "schema": "crp445.scroll/1",
+  "case": "12",
+  "title": "Street Width Is a Policy",
+  "standfirst": "Who is the street actually for?",
+  "anchor": "street.vehicle_share",
+  "beats": [
+    {
+      "id": "b0",
+      "name": "Cold open",
+      "start": 0.0,
+      "end": 0.14,
+      "line": "One street, measured, at eight in the morning.",
+      "claims": [],
+      "scene": {
+        "kind": "tape"
+      }
+    },
+    {
+      "id": "b1",
+      "name": "The section",
+      "start": 0.14,
+      "end": 0.33,
+      "line": "Kerb to kerb, in metres, nothing hidden.",
+      "claims": [
+        "street.row_m"
+      ],
+      "scene": {
+        "kind": "sweep",
+        "cols": 20,
+        "rows": 8
+      }
+    },
+    {
+      "id": "b2",
+      "name": "The budget",
+      "start": 0.33,
+      "end": 0.51,
+      "line": "Width is allocated before anybody argues.",
+      "claims": [
+        "street.lane_m"
+      ],
+      "scene": {
+        "kind": "drift",
+        "count": 260,
+        "seed": 11
+      }
+    },
+    {
+      "id": "b3",
+      "name": "The number",
+      "start": 0.51,
+      "end": 0.68,
+      "line": "Sixty-eight per cent to the moving lane.",
+      "claims": [
+        "street.vehicle_share"
+      ],
+      "scene": {
+        "kind": "band",
+        "value": 0.5
+      }
+    },
+    {
+      "id": "b4",
+      "name": "The trade",
+      "start": 0.68,
+      "end": 0.86,
+      "line": "Give a metre back. Show what changes.",
+      "claims": [],
+      "scene": {
+        "kind": "stack",
+        "parts": [
+          0.5,
+          0.25,
+          0.15,
+          0.1
+        ]
+      }
+    },
+    {
+      "id": "b5",
+      "name": "Coda",
+      "start": 0.86,
+      "end": 1.0,
+      "line": "Nobody decided this street. It accumulated.",
+      "claims": [],
+      "scene": {
+        "kind": "wave",
+        "lanes": 7,
+        "amplitude": 0.45
+      }
+    }
+  ],
+  "claims": {
+    "street.vehicle_share": {
+      "label": "share of street width for vehicles",
+      "value": 68,
+      "unit": "%",
+      "digits": 0,
+      "source": "Measured cross-sections, ten streets, share of right-of-way width"
+    },
+    "street.row_m": {
+      "label": "right-of-way width",
+      "value": 18.0,
+      "unit": "m",
+      "digits": 1,
+      "source": "Measured kerb to kerb, ten streets"
+    },
+    "street.lane_m": {
+      "label": "moving lane width",
+      "value": 12.2,
+      "unit": "m",
+      "digits": 1,
+      "source": "Measured cross-section"
+    }
+  },
+  "sources": "Right-of-way sections from ten streets, measured kerb to kerb, with mode share."
+}
