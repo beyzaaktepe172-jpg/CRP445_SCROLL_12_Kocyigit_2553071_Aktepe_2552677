@@ -17,3 +17,7 @@ Chosen: reject negative widths and widths beyond the total; retain last valid st
 Rejected: silently clamping invalid inputs.
 Because: the team wants a visible rejection and auditable total.
 Undo cost: low before P03.
+
+
+## 2026-12-23 P02 one section, one parameter
+Taken from Mapping the Shadows (Techniques Atlas): hold geometry fixed and change one parameter. Refused from Lusion: the maximal studio effects and asset pipeline; the Atlas explicitly offers nothing structural to borrow. Read the Atlas accounts, not the live reference sites. One width-based scale serves kerbs, ticks, vehicle band and scale bar. Remaining space is other uses, not an invented measured footway. The street board's default transfer is one SI metre and is explicitly hypothetical. No typography polish or P03 fault testing in this phase.

@@ -89,3 +89,22 @@ Remaining: implementation diff and exact spans/claims review, current full probe
 Prompt: “bunları sen kontrol et ve tamamla”.
 Door: Codex desktop app.
 Result: Codex compared the six beats, exact spans, lines and all three claims with the source card and SPEC: PASS; reviewed the implementation diff from P00 (no changes); reran vectors: PASS. Ece supplied current full probe output: 11/12, only commit-count check failed (2/5). P01 marked complete; remaining content/diff inspection explicitly attributed to Codex, independent vector rerun to Ece, preparation to Beyza. No implementation changes, commit, push or P02 work.
+
+
+## 2026-12-23 P02 stage
+
+Prompt: Send P01 to GitHub, then start the next phase; user corrected P03 to P02 and requested explanation, implementation, testing and guidance.
+Door: Codex desktop app with local terminal and headless installed Chrome via temporary Playwright tooling. No CLI door attribution.
+Before: generic six starter scenes and Case 01 metadata. P01 committed locally.
+Changed: index.html, src/app.js and styles/stage.css; P02 evidence and bookkeeping in PLAN, LEDGER, MEMORY, TEAM and this record. Story, reference card and engine unchanged. Six-frame sketch written before coding.
+Result: P01 pushed to origin/master. P02 now uses one fixed section, width-based metre scale, kerb lines, metre ticks, common scale bar, six scroll-resolved painters and hypothetical allocation control. Browser resize, six beats, repeatability, pointer/keyboard control, text route and reduced motion passed. Vectors and checks 6/7/8 passed; full probe 11/12 with only commit-count failure (3/5). Independent student review/rerun pending. No P02 commit/push or P03 work.
+
+
+### P02 role clarification — 2026-12-23
+
+Ece clarified: “p02 de hazırlayan benim, arkdaşım kontrol etti”. P02 driver recorded as Ece Koçyiğit with Codex implementation assistance; reviewer Beyza Aktepe, confirmed by Ece. Review is recorded separately from command execution: Beyza’s independent gate output is still pending. Prior pending-review statements describe the state before this clarification.
+
+
+### P02 final delegated gate — 2026-12-23
+
+Ece requested Codex run the checks instead of Beyza and record the outcome. Ece confirmed Beyza inspected the page/changes but did not run commands. Codex reran vectors and probe checks 6/7/8: PASS, exit 0. P02 marked complete at user request with explicit substitution: tests executed by Codex, not Beyza. The independent-student command-run requirement is not claimed fulfilled. No P02 commit/push or P03 work.

@@ -64,7 +64,7 @@ body {
   position: sticky;
   top: 0;
   height: 100svh;
-  min-height: 36rem;
+  min-height: 0;
   overflow: clip;
   background:
     radial-gradient(120% 85% at 50% 12%, #191410 0%, var(--stage) 46%, var(--stage-deep) 100%);
@@ -316,4 +316,31 @@ body {
   .text-route { display: block !important; background: #fff; color: #000; }
   .text-route h2, .text-route li, .claims dd { color: #000; }
   .claims div { border-color: #bbb; }
+}
+
+/* P02 structural placement only; the existing type system is preserved. */
+.allocation-control {
+  position: absolute;
+  z-index: 4;
+  top: 65%;
+  left: 9%;
+  width: 82%;
+  max-width: 42rem;
+  font-size: .75rem;
+}
+.allocation-control[hidden], .rail[hidden] { display: none; }
+.allocation-control label { display: block; }
+.allocation-control input { display: block; width: 100%; accent-color: var(--accent); }
+.allocation-control p { margin: .3rem 0; color: var(--ink-dim); }
+.allocation-control .ghost { padding: .2rem .4rem; }
+.stage:has(.allocation-control:not([hidden])) .caption { bottom: 4rem; }
+@media (max-height: 650px) {
+  .allocation-control { top: 61%; font-size: .65rem; }
+  .allocation-control p { display: none; }
+  .stage:has(.allocation-control:not([hidden])) .caption { bottom: 3.5rem; }
+}
+
+@media (max-width: 640px) {
+  .rail { top: auto; bottom: 3.3rem; right: 1.1rem; transform: none; }
+  .rail-meter { display: none; }
 }
