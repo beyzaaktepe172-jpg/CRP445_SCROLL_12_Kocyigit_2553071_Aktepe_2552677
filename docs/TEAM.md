@@ -13,14 +13,14 @@ person's performance.
 | A | Ece Koçyiğit | 2553071 | zecekocyigit |
 | B | Beyza Aktepe | 2552677 | not yet confirmed |
 
-First driver and reviewer: pending team decision; no roles or tool use claimed in advance.
+P01 driver: Beyza Aktepe; reviewer: Ece Koçyiğit (confirmed 2026-12-23). Ece independently reran the vectors successfully; Codex completed the content/diff inspection at her request (2026-12-23). P00 roles and future rotation remain unconfirmed.
 
 ## Roles
 
 | phase | driver (writes) | reviewer (reads the diff) |
 |---|---|---|
 | P00 setup | | |
-| P01 spine | | |
+| P01 spine | Beyza Aktepe | Ece Koçyiğit — independent vectors PASS; content/diff inspection delegated to Codex |
 | P02 stage | | |
 | P03 data | | |
 | P04 type | | |

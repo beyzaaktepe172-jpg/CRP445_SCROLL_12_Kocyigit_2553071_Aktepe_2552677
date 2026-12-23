@@ -1,4 +1,4 @@
-﻿# P01 spine verification — 2026-12-21
+# P01 spine verification — 2026-12-21
 
 ## PASS — card comparison
 
@@ -71,6 +71,20 @@ case  12
 2 check(s) failed.
 ```
 
-## NOT_RUN — independent student rerun
+## PASS — independent student vector rerun — 2026-12-23
 
-Pair review and the other student's gate run are pending.
+P01 was prepared by Beyza Aktepe, as confirmed by Ece Koçyiğit. Ece independently ran `node tools/vectors.mjs` on her own Mac and supplied the terminal output in this conversation. All vectors passed: the three card positions, monotonic beat index across 1001 probes, deterministic resolve, anchor match and claims audit. This was a student-run test, not an agent-run test.
+
+Ece also opened the project using Live Server: the page loads and text is readable; the section and allocation graphics are not yet visible. P01 preserves placeholder scenes; this observation does not establish completion of later visual phases.
+
+## PASS — delegated content review — 2026-12-23
+
+At Ece's request, Codex inspected story.json against reference/case_12.json and docs/SPEC.md. All six names, nonempty lines and exact start/end values match. Spans are contiguous from 0 to 1 and shares total 100 hundredths. Claims are 18.0 m, 12.2 m and anchor 68 %, with matching labels, precision, sources and beat references. Placeholder scenes remain. `git diff 87de78b HEAD -- story.json reference/case_12.json docs/SPEC.md src styles index.html` returned no implementation changes. Codex also reran `node tools/vectors.mjs`: all vectors PASS. This content/diff review was performed by Codex on Ece's behalf; it is not recorded as a student-performed diff review.
+
+## FAIL — current student-run full probe — 2026-12-23
+
+Ece supplied the output of `node tools/probe.mjs .` from her Mac: 11/12 checks PASS. Check 3 FAIL: 2 commits, minimum 5. Check 4 PASS: 3 dated entries. Checks 1, 2 and 5–12 PASS. This supersedes the historical 10/12 result for current status, but the full probe is not a PASS. The history threshold remains a repository-wide requirement to meet through real subsequent work.
+
+## P01 completion
+
+P01 content verification and independent student vector rerun are complete. Ece delegated the remaining content/diff inspection to Codex. P01 is marked complete with this attribution; future phases remain NOT_RUN. No commit or push was performed.

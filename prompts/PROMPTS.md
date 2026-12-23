@@ -71,3 +71,21 @@ Prompt: Read AGENTS.md, context/PLAN.md and prompts/P01_spine.md. Carry out only
 Door: Codex workspace with PowerShell.
 Goal: Verify the card spans, sentences and claims while preserving the placeholder scenes.
 Result: P01 vectors and card comparison PASS. Full probe 10/12, checks 3 and 4 pending. Updated plan, prompt record and evidence only. Pair review pending.
+
+
+## 2026-12-23 P01 independent review record
+
+Prompt: “P01’i arkadaşım hazırladı, ben kendi bilgisayarımda kontrol ettim. Şimdi kayıtları buna göre güncelle.”
+Door: Codex desktop app conversation; student test run in the local terminal, browser preview via VS Code Live Server. This does not claim Codex CLI use.
+Goal: Record Beyza Aktepe as P01 driver and Ece Koçyiğit as reviewer using the supplied evidence.
+Before: independent student rerun and team roles were pending.
+Result: Ece supplied `node tools/vectors.mjs` output ending in “All vectors pass.” She confirmed that the page opens and text is readable; section/allocation graphics are not yet visible.
+Changed: docs/evidence/P01_spine.md, docs/TEAM.md, context/PLAN.md and this prompt record only. No implementation change.
+Remaining: implementation diff and exact spans/claims review, current full probe, then team commit decision. Historical probe failures were not reclassified as current results. No commit or push performed.
+
+
+### 2026-12-23 P01 closure follow-up
+
+Prompt: “bunları sen kontrol et ve tamamla”.
+Door: Codex desktop app.
+Result: Codex compared the six beats, exact spans, lines and all three claims with the source card and SPEC: PASS; reviewed the implementation diff from P00 (no changes); reran vectors: PASS. Ece supplied current full probe output: 11/12, only commit-count check failed (2/5). P01 marked complete; remaining content/diff inspection explicitly attributed to Codex, independent vector rerun to Ece, preparation to Beyza. No implementation changes, commit, push or P02 work.

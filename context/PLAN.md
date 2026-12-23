@@ -14,7 +14,7 @@ One unchecked box per phase. The first unchecked box is the current phase, and
 ## The twelve phases
 
 - [x] **P00 setup** — SETUP_PROMPT.md authored, interview answered, scaffold approved
-- [ ] **P01 spine** — verify six beats, one anchor and two supporting claims. Preserve placeholders.
+- [x] **P01 spine** — verify six beats, one anchor and two supporting claims. Preserve placeholders.
 - [ ] **P02 stage** — one pinned stage, one scroll driver, six scenes, plain shapes
 - [ ] **P03 data** — every numeral bound to a claim; audit empty
 - [ ] **P04 type** — scale, measure, weight, one accent colour
@@ -39,13 +39,13 @@ A gate is `PASS` only when you ran it and saw it pass. `NOT_RUN` is honest.
 
 ## Status
 
-P00 committed at `87de78b`. P01 vectors and card comparison PASS. Full probe 10/12 (checks 3 and 4 failed). Pair review pending. First driver unresolved. P02–P11 gates are NOT_RUN.
+P00 committed at `87de78b`. P01 complete (2026-12-23): Beyza prepared it; Ece independently reran vectors PASS and checked the browser. Codex performed the remaining content/diff review at Ece's request and reran vectors PASS. Six spans, lines and three claims match the card and SPEC; placeholders preserved. Current student-run full probe: 11/12; only check 3 fails (2 commits; minimum 5). This repository-wide history requirement remains open. P02–P11 gates are NOT_RUN. No new commit or push performed.
 
 ## Next action
 
 <!-- One sentence. What the next session should do, and in which folder. -->
 
-Review the P01 evidence and diff together. The other student should rerun the vectors before committing.
+P01 is complete; review the recorded outcome and commit the bookkeeping when ready. Do not start P02 until requested.
 
 ## Risks, in the order they will bite
 
