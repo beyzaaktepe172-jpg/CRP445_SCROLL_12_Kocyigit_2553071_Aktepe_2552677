@@ -9,7 +9,7 @@
 //      fallback bolted on at the end; it is the same story, printed.
 
 import {
-  resolve, clamp01, lerp,
+  resolve, clamp01,
   formatClaim, auditClaims,
 } from './engine.js';
 
@@ -111,8 +111,6 @@ async function boot() {
   window.addEventListener('keydown', onKey);
 
   resize();
-  onScroll();
-  draw();
 }
 
 function fail(err) {
@@ -128,6 +126,7 @@ function fail(err) {
 
 // ── scroll → progress ───────────────────────────────────────────────────────
 function onScroll() {
+  if (state.textMode) return;
   const top = window.scrollY;
   const travel = scrollTravel();
   state.progress = clamp01(top / travel);
@@ -145,7 +144,7 @@ function onKey(e) {
   const travel = scrollTravel();
   const next = state.lastIndex + jump;
   const beat = state.beats[Math.min(state.beats.length - 1, Math.max(0, next))];
-  if (beat) window.scrollTo({ top: beat.start * travel, behavior: 'smooth' });
+  if (beat) window.scrollTo({ top: Math.ceil(beat.start * travel), behavior: 'auto' });
 }
 
 // ── the render loop ─────────────────────────────────────────────────────────
@@ -162,7 +161,9 @@ function scheduleDraw() {
 }
 
 function draw() {
-  const r = resolve(state.beats, state.progress);
+  const resolved = resolve(state.beats, state.progress);
+  // A reader who opts back into the stage with reduced motion sees stills.
+  const r = reduced.matches ? { ...resolved, eased: 1 } : resolved;
   if (r.index !== state.lastIndex) {
     state.lastIndex = r.index;
     applyBeat(r);
@@ -197,7 +198,7 @@ function paintText(r) {
     dom.counter.style.opacity = '0';
     dom.counterValue.textContent = dom.counterUnit.textContent = '';
     dom.lede.textContent = beat.line;
-    const released = state.current.vehicle.value < state.measured.vehicle.value;
+    const released = state.current.edgeMetres < state.measured.vehicle.value;
     const note = released ? 'Hypothetical bicycle lane in yellow' : 'Hypothetical';
     dom.attrib.textContent = allocationText(state.current, note);
     return;
@@ -226,7 +227,7 @@ function paintText(r) {
 // ── canvas ──────────────────────────────────────────────────────────────────
 function resize() {
   const c = dom.canvas;
-  if (!c) return;
+  if (!c || state.textMode) return;
   const w = state.stage.clientWidth;
   const h = state.stage.clientHeight;
   state.dpr = Math.min(2.5, window.devicePixelRatio || 1);
@@ -273,6 +274,8 @@ export function allocate(story, width = story.claims['street.lane_m'].value) {
   const source = 'Derived from ' + row.source + ' and the vehicle allocation';
   return {
     total,
+    // Keep sub-step positions for drawing. Only the readouts use rounded steps.
+    edgeMetres: width,
     vehicle: { ...lane, value: used / factor },
     other: { ...row, label: 'width for other uses', source, value: remaining / factor },
   };
@@ -380,24 +383,54 @@ function paintStreet(g, m, edge, end, sidewalkStart) {
   g.restore();
 }
 
-function section(g, r, { measured = false, budget = false, reveal = 1, labels = true, fill = 1 } = {}) {
+function section(g, r, { dimension = 0, ruler = 0, street = 0 } = {}) {
   const m = sectionGeometry();
-  const lane = state.current.vehicle.value;
+  const lane = state.current.edgeMetres;
   const end = m.x + m.total * m.scale;
   g.save();
-  g.beginPath();
-  g.rect(m.x - 3, m.y - 60, (end - m.x + 6) * reveal, m.height + 160);
-  g.clip();
+  const width = end - m.x;
   g.fillStyle = state.drawing.sidewalk;
-  g.fillRect(m.x, m.y, m.total * m.scale, m.height);
-  if (budget) {
-    const edge = m.x + lane * m.scale * fill;
+  g.fillRect(m.x, m.y, width, m.height);
+  if (street > 0) {
+    const edge = m.x + lane * m.scale;
     const baseline = m.x + state.measured.vehicle.value * m.scale;
-    paintStreet(g, m, edge, end, state.current.vehicle.value < state.measured.vehicle.value ? baseline : edge);
-    if (labels) {
-      label(g, 'Vehicles ' + formatClaim(state.current.vehicle), m.x, m.y - 24);
-      label(g, 'Other uses ' + formatClaim(state.current.other), end, m.y - 24, 'right');
+    // Reveal the finished drawing. The split and planting stay in place.
+    g.save();
+    g.beginPath();
+    g.rect(m.x, m.y, width * street, m.height);
+    g.clip();
+    paintStreet(g, m, edge, end, Math.max(edge, baseline));
+    if (Math.abs(edge - baseline) > 1) {
+      // Keep the measured split visible as the hypothetical edge leaves it.
+      g.strokeStyle = state.drawing.ink;
+      g.lineWidth = 1;
+      g.setLineDash([4, 3]);
+      g.beginPath();
+      g.moveTo(baseline, m.y);
+      g.lineTo(baseline, m.y + m.height);
+      g.stroke();
+      g.setLineDash([]);
+      g.beginPath();
+      g.moveTo(edge, m.y);
+      g.lineTo(edge, m.y + m.height);
+      g.stroke();
     }
+    g.restore();
+    g.save();
+    // Exchange annotations without superimposing the two sets of numbers.
+    g.globalAlpha = clamp01(street * 2 - 1);
+    label(g, 'Vehicles ' + formatClaim(state.current.vehicle), m.x, m.y - 24);
+    label(g, 'Other uses ' + formatClaim(state.current.other), end, m.y - 24, 'right');
+    g.restore();
+  }
+  if (dimension > 0) {
+    g.strokeStyle = state.drawing.ink;
+    g.globalAlpha = 1 - street;
+    g.beginPath();
+    g.moveTo(m.x, m.y - 9);
+    g.lineTo(m.x + width * dimension, m.y - 9);
+    g.stroke();
+    g.globalAlpha = 1;
   }
   // Kerbs stay at the measured boundaries; the internal edge is an allocation, not a kerb.
   g.strokeStyle = state.drawing.ink;
@@ -405,7 +438,9 @@ function section(g, r, { measured = false, budget = false, reveal = 1, labels = 
   for (const x of [m.x, end]) {
     g.beginPath(); g.moveTo(x, m.y - 12); g.lineTo(x, m.y + m.height + 10); g.stroke();
   }
-  if (measured) {
+  if (ruler > 0 && street < 1) {
+    g.save();
+    const rulerOpacity = clamp01(1 - street * 2);
     // Keep every tick, but space the horizontal labels by their measured width.
     g.font = state.drawing.font;
     const tick = value => formatClaim({ ...metreClaim(value), digits: 0 });
@@ -417,14 +452,19 @@ function section(g, r, { measured = false, budget = false, reveal = 1, labels = 
     g.lineWidth = 1;
     for (let value = 0; value <= m.total; value += 1) {
       const x = m.x + value * m.scale;
+      // Reveal each tick and its entire label together, never part of a digit.
+      const arrival = clamp01(ruler * (m.total + 1) - value);
+      if (!arrival) break;
+      g.globalAlpha = arrival * rulerOpacity;
       g.beginPath(); g.moveTo(x, m.y - 5); g.lineTo(x, m.y - 13); g.stroke();
       const endpoint = value === 0 || value === m.total;
       if (endpoint || value % stride === 0) {
         label(g, tick(value), x, m.y - 24, value === 0 ? 'left' : endpoint ? 'right' : 'center');
       }
     }
+    g.restore();
   }
-  if (labels) {
+  {
     const y = m.y + m.height + 26;
     label(g, 'Kerb', m.x, y);
     label(g, 'Kerb', end, y, 'right');
@@ -446,26 +486,21 @@ function section(g, r, { measured = false, budget = false, reveal = 1, labels = 
   dom.canvas.dataset.pixelsPerMetre = String(m.scale);
   dom.canvas.dataset.totalPixels = String(m.total * m.scale);
   dom.canvas.dataset.vehiclePixels = String(lane * m.scale);
-  dom.canvas.dataset.otherPixels = String(state.current.other.value * m.scale);
+  dom.canvas.dataset.otherPixels = String((m.total - lane) * m.scale);
   dom.canvas.dataset.beat = r.id;
   if (r.id === 'b4') {
-    dom.allocation.value = lane;
+    dom.allocation.value = state.current.vehicle.value;
     dom.allocation.setAttribute('aria-valuetext', allocationText(state.current, 'Hypothetical'));
   }
 }
+const settledStreet = (g, r) => section(g, r, { street: 1 });
 const PAINTERS = [
-  (g, r) => {
-    section(g, r, { labels: false });
-    const m = sectionGeometry();
-    const x = lerp(m.x, m.x + m.total * m.scale - m.height, r.eased);
-    g.fillStyle = state.drawing.asphalt;
-    g.fillRect(x, m.y + m.height * 0.25, m.height, m.height * 0.5);
-  },
-  (g, r) => section(g, r, { measured: true, reveal: r.eased }),
-  (g, r) => section(g, r, { budget: true, fill: r.eased }),
-  (g, r) => section(g, r, { budget: true }),
-  (g, r) => section(g, r, { budget: true }),
-  (g, r) => section(g, r, { budget: true, labels: false }),
+  (g, r) => section(g, r, { dimension: r.eased }),
+  (g, r) => section(g, r, { dimension: 1, ruler: r.eased }),
+  (g, r) => section(g, r, { dimension: 1, ruler: 1, street: r.eased }),
+  settledStreet, // Number: hold the measured section.
+  settledStreet, // Trade: scenarioAllocation moves the internal edge.
+  settledStreet, // Coda: hold the end of the trade, including any override.
 ];
 
 // ── text route ──────────────────────────────────────────────────────────────
@@ -473,16 +508,28 @@ function buildTextRoute(story) {
   document.getElementById('text-title').textContent = story.title;
   dom.textStandfirst.textContent = story.standfirst || '';
   dom.textBeats.innerHTML = '';
+  const example = scenarioAllocation(story, { id: 'b5' });
   for (const b of story.beats) {
     const li = document.createElement('li');
     const t = document.createElement('b');
     t.textContent = b.name;
     li.append(t, document.createTextNode(b.line || ''));
+    const key = b.claims[0];
+    if (key) {
+      const claim = story.claims[key];
+      const detail = document.createElement('span');
+      detail.className = 'beat-detail';
+      detail.textContent = [formatClaim(claim), claim.label, claim.source].join(' · ');
+      if (key === 'street.lane_m') detail.textContent += '. Other uses ' + formatClaim(state.measured.other);
+      if (key === 'street.transfer_m') {
+        detail.textContent += '. ' + allocationText(example, 'Hypothetical bicycle lane example');
+      }
+      li.append(detail);
+    }
     dom.textBeats.append(li);
   }
 
   dom.textClaims.innerHTML = '';
-  const example = scenarioAllocation(story, { id: 'b5' });
   const claims = { ...story.claims, other: state.measured.other };
   for (const [key, claim] of Object.entries(claims)) {
     const row = document.createElement('div');
@@ -494,7 +541,6 @@ function buildTextRoute(story) {
     if (claim.source) {
       const em = document.createElement('em');
       em.textContent = claim.source;
-      if (key === 'street.transfer_m') em.textContent += ' · ' + allocationText(example, 'Example');
       dd.append(em);
     }
     row.append(dt, dd);
@@ -524,15 +570,14 @@ function setTextMode(on, opts = {}) {
   const spacer = document.querySelector('.spacer');
   if (spacer) spacer.style.display = on ? 'none' : '';
   if (on && opts.scroll !== false) {
-    dom.textRoute.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
+    dom.textRoute.scrollIntoView({ behavior: 'auto', block: 'start' });
   } else if (!on) {
     window.scrollTo({ top: 0, behavior: 'auto' });
     resize();
-    onScroll();
   }
 }
 
 function onMotionPreference() {
-  if (reduced.matches) setTextMode(true, { scroll: false });
+  if (reduced.matches && !state.textMode) setTextMode(true);
   else resize();
 }

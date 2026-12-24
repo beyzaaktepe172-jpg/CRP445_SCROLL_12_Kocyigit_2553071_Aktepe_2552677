@@ -27,3 +27,6 @@ Use the measured section for the baseline and the trade claim for the hypothetic
 
 ## 2026-12-24 P04 typography
 The revised user palette supersedes the terracotta draft. Use Outfit Bold for headings, Urbanist for copy and mono for section dimensions. Bundle both requested fonts and OFL licenses locally. Show yellow only for hypothetical released vehicle width. Planting symbols and paving illustrate other uses without introducing measured widths.
+
+## 2026-12-24 P05 motion
+Use engine easing and no autonomous animation. Keep kerbs and measured claims fixed. Draw continuous transfer geometry while formatting readouts at claim precision. A dashed line retains the measured split. Reduced motion opens the full text route and uses settled scenes on explicit return.

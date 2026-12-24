@@ -121,3 +121,6 @@ The user revised the P04 palette and requested local Outfit and Urbanist fonts w
 P04 follow-up requested desktop sizes of 64 px for chapters, 48 px for the percentage, 20 px for narrative and 14 px for measurements. Codex applied responsive sizes and verified the rendered type and layout in Chrome. See docs/evidence/P04_type.md.
 
 User requested finalization as P04: typography. Codex recorded the Chrome measurements and passing checks. Independent student review and gate rerun remain pending. P05 was not started.
+
+### P05 motion - 2026-12-24
+Requested subtle scroll transitions, visible reallocation and reduced-motion parity. Codex wrote the movement table first, updated the renderer and stylesheet, then ran five-width Chrome tests and Node gates. See docs/evidence/P05_motion.md. The user subsequently requested finalization as "P05: motion". Independent student review and gate rerun remain pending.
