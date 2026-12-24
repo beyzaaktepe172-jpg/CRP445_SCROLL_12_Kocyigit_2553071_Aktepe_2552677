@@ -25,7 +25,7 @@ P01 driver: Beyza Aktepe; reviewer: Ece Koçyiğit (confirmed 2026-12-23). Ece i
 | P03 data | Codex implementation assistance, student driver unconfirmed | Codex reviewed the diff and ran the gates. Independent student review unverified. |
 | P04 type | Codex implementation assistance, student driver unconfirmed | Codex verified the layout and gates. Independent student review and rerun pending. |
 | P05 motion | Codex implementation assistance, student driver unconfirmed | Codex ran browser checks and gates. Independent student review and gate rerun pending. |
-| P06 craft | | |
+| P06 craft | Codex implementation assistance, student driver unconfirmed | Codex ran browser checks and gates. Independent student review and gate rerun pending. |
 | P07 claim check | | |
 | P08 performance | | |
 | P09 accessibility | | |

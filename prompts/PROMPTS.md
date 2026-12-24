@@ -124,3 +124,24 @@ User requested finalization as P04: typography. Codex recorded the Chrome measur
 
 ### P05 motion - 2026-12-24
 Requested subtle scroll transitions, visible reallocation and reduced-motion parity. Codex wrote the movement table first, updated the renderer and stylesheet, then ran five-width Chrome tests and Node gates. See docs/evidence/P05_motion.md. The user subsequently requested finalization as "P05: motion". Independent student review and gate rerun remain pending.
+
+### P06 craft - 2026-12-24
+Requested architectural street illustrations, clearer allocations and six captures. Codex refined the canvas and responsive layout, tested offline, keyboard and reduced motion, and saved six PNGs. See docs/evidence/P06_craft.md. Independent review pending. No commit.
+
+### P06 revision - 2026-12-25
+Requested measured and hypothetical side-by-side streets, three presets, four adjustable uses, preserved scale and data, accessibility and refreshed evidence. Codex tested the allocation model and both routes at five widths and replaced the six captures. Independent student review pending. No commit or P07 work.
+
+### P06 visual refinement - 2026-12-25
+
+The user specified fixed-size navy pictograms, two clear sidewalks, separate planting, a project target with warnings and three revised presets. Codex updated the renderer, controls, screenshots, design rationale and verification evidence. Independent student review remains pending. No commit or P07 work.
+
+### P06 single-sidewalk correction - 2026-12-25
+The user replaced the previous two-sided scheme with one clear sidewalk and supplied three revised presets and four advisory targets. Codex verified all four warnings, fixed icon scale, repeated browser and model checks, replaced the six screenshots and documented GDCI and NACTO separately from the dataset. Independent review pending. No commit or P07 work.
+
+### P06 comparison refinement, 2026-12-25
+
+Requested matching metre rulers, proposed widths, revised Balanced Street, planting references, Custom Scenario and orange warnings. Codex updated the comparison and controls, checked five browser widths and refreshed all six captures. See [P06 evidence](../docs/evidence/P06_craft.md). Independent review pending. No commit.
+
+### P06 finalization, 2026-12-25
+
+The user requested all tests and commit `P06: craft`. Codex repeated the automated and browser checks and finalized the phase records. Independent student review and gate rerun remain pending. P07 was not started.
