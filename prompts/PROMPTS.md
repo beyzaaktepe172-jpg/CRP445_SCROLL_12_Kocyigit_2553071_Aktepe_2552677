@@ -112,3 +112,12 @@ Ece requested Codex run the checks instead of Beyza and record the outcome. Ece 
 ### P03 data - 2026-12-24
 
 Requested P03 only, preserving case data, shares and measured anchor. Codex bound the hypothetical transfer to story.json and tested conservation, rejected widths and missing-source recovery. Vectors and probe 6-9 PASS. Full probe 11/12 due to commit count. See docs/evidence/P03_data.md. The user subsequently requested finalization and commit as "P03: data". Codex reran the gates and recorded the review limits. P04 remains untouched.
+
+### P04 type - 2026-12-24
+Requested an architectural publication style with warm paper, charcoal and terracotta, preserving the data and interactions. Codex updated the stylesheet and renderer only, tested all five widths and recorded results in docs/evidence/P04_type.md. Checks 9 and 12 and the full probe passed. Awaiting independent review. No commit.
+
+The user revised the P04 palette and requested local Outfit and Urbanist fonts with licenses. Codex updated CSS, canvas and font assets, checked the actual glyphs and pixel colours in Chrome and repeated all five viewport checks. No commit.
+
+P04 follow-up requested desktop sizes of 64 px for chapters, 48 px for the percentage, 20 px for narrative and 14 px for measurements. Codex applied responsive sizes and verified the rendered type and layout in Chrome. See docs/evidence/P04_type.md.
+
+User requested finalization as P04: typography. Codex recorded the Chrome measurements and passing checks. Independent student review and gate rerun remain pending. P05 was not started.

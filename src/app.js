@@ -80,6 +80,12 @@ async function boot() {
 
   document.title = `${story.title} — CRP445 Long Scroll`;
   if (dom.caseNo) dom.caseNo.textContent = story.case;
+  const kicker = dom.stage.querySelector('.kicker');
+  const title = document.createElement('strong');
+  title.textContent = story.title;
+  const series = document.createElement('span');
+  series.textContent = kicker.textContent;
+  kicker.replaceChildren(title, series);
   buildTextRoute(story);
   buildRail(story);
   setupAllocation(story);
@@ -169,6 +175,7 @@ function draw() {
 function applyBeat(r) {
   const beat = state.beats[r.index];
   dom.chapter.textContent = beat.name;
+  dom.counter.classList.toggle('anchor', beat.claims.includes(state.story.anchor));
   [...dom.railList.children].forEach((li, i) => {
     li.dataset.here = String(i === r.index);
   });
@@ -190,7 +197,9 @@ function paintText(r) {
     dom.counter.style.opacity = '0';
     dom.counterValue.textContent = dom.counterUnit.textContent = '';
     dom.lede.textContent = beat.line;
-    dom.attrib.textContent = allocationText(state.current, 'Hypothetical');
+    const released = state.current.vehicle.value < state.measured.vehicle.value;
+    const note = released ? 'Hypothetical bicycle lane in yellow' : 'Hypothetical';
+    dom.attrib.textContent = allocationText(state.current, note);
     return;
   }
   if (!claim) {
@@ -223,6 +232,13 @@ function resize() {
   state.dpr = Math.min(2.5, window.devicePixelRatio || 1);
   c.width = Math.round(w * state.dpr);
   c.height = Math.round(h * state.dpr);
+  const styles = getComputedStyle(dom.stage);
+  const token = name => styles.getPropertyValue('--' + name).trim();
+  state.drawing = {
+    ink: token('ink'), asphalt: token('asphalt'), sidewalk: token('sidewalk'),
+    green: token('green'), bicycle: token('bicycle'), marking: token('marking'),
+    font: getComputedStyle(dom.stage.querySelector('.kicker')).fontSize + ' ' + token('technical'),
+  };
   state.w = w;
   state.h = h;
   if (state.story) { onScroll(); draw(); }
@@ -270,7 +286,7 @@ function sectionGeometry() {
   const { total } = state.measured;
   const x = state.w * 0.09;
   const scale = (state.w - x * 2) / total;
-  return { total, x, scale, y: state.h * (state.h < 650 ? 0.34 : 0.43), height: state.h * 0.075 };
+  return { total, x, scale, y: state.h * 0.375, height: state.h * 0.075 };
 }
 function metreClaim(value) {
   const base = state.story.claims['street.row_m'];
@@ -306,11 +322,64 @@ export function scenarioAllocation(story, r, override = null) {
   return scenario;
 }
 function label(g, text, x, y, align = 'left') {
-  g.fillStyle = '#F2EDE4';
-  g.font = '11px monospace';
+  g.fillStyle = state.drawing.ink;
+  g.font = state.drawing.font;
   g.textAlign = align;
   g.fillText(text, x, y);
 }
+// Only the scenario can dedicate released width to cycling. Planting symbols
+// are illustrative details within other uses, never additional width claims.
+function paintStreet(g, m, edge, end, sidewalkStart) {
+  const palette = state.drawing;
+  const h = m.height;
+  if (!h) return;
+  const middle = m.y + h / 2;
+  g.save();
+  g.fillStyle = palette.asphalt;
+  g.fillRect(m.x, m.y, edge - m.x, h);
+  if (edge - m.x > h / 2) {
+    g.strokeStyle = palette.marking;
+    g.lineWidth = Math.max(2, h / 22);
+    g.setLineDash([h / 4, h / 8]);
+    const centre = (m.x + edge) / 2;
+    g.beginPath();
+    g.moveTo(centre, m.y);
+    g.lineTo(centre, m.y + h);
+    g.stroke();
+    g.setLineDash([]);
+  }
+
+  if (sidewalkStart > edge) {
+    g.fillStyle = palette.bicycle;
+    g.fillRect(edge, m.y, sidewalkStart - edge, h);
+  }
+
+  // Paver joints and tree canopies drawn in plan.
+  g.strokeStyle = palette.asphalt;
+  g.lineWidth = 1;
+  g.beginPath();
+  for (let x = end - h / 2; x > sidewalkStart; x -= h / 2) {
+    g.moveTo(x, m.y);
+    g.lineTo(x, m.y + h);
+  }
+  g.stroke();
+  g.fillStyle = palette.green;
+  g.strokeStyle = palette.ink;
+  for (let x = end - h * .65; x - h * .32 > sidewalkStart; x -= h * 1.8) {
+    g.beginPath();
+    g.arc(x, middle, h * .31, 0, Math.PI * 2);
+    g.fill();
+    g.stroke();
+    g.beginPath();
+    g.moveTo(x - h * .1, middle);
+    g.lineTo(x + h * .1, middle);
+    g.moveTo(x, middle - h * .1);
+    g.lineTo(x, middle + h * .1);
+    g.stroke();
+  }
+  g.restore();
+}
+
 function section(g, r, { measured = false, budget = false, reveal = 1, labels = true, fill = 1 } = {}) {
   const m = sectionGeometry();
   const lane = state.current.vehicle.value;
@@ -319,43 +388,58 @@ function section(g, r, { measured = false, budget = false, reveal = 1, labels = 
   g.beginPath();
   g.rect(m.x - 3, m.y - 60, (end - m.x + 6) * reveal, m.height + 160);
   g.clip();
-  g.fillStyle = '#6E6A63';
+  g.fillStyle = state.drawing.sidewalk;
   g.fillRect(m.x, m.y, m.total * m.scale, m.height);
   if (budget) {
-    g.fillStyle = '#D8A24A';
-    g.fillRect(m.x, m.y, lane * m.scale * fill, m.height);
+    const edge = m.x + lane * m.scale * fill;
+    const baseline = m.x + state.measured.vehicle.value * m.scale;
+    paintStreet(g, m, edge, end, state.current.vehicle.value < state.measured.vehicle.value ? baseline : edge);
     if (labels) {
-      label(g, 'Vehicles ' + formatClaim(state.current.vehicle), m.x, m.y + m.height + 22);
-      label(g, 'Other uses ' + formatClaim(state.current.other), end, m.y + m.height + 22, 'right');
+      label(g, 'Vehicles ' + formatClaim(state.current.vehicle), m.x, m.y - 24);
+      label(g, 'Other uses ' + formatClaim(state.current.other), end, m.y - 24, 'right');
     }
   }
   // Kerbs stay at the measured boundaries; the internal edge is an allocation, not a kerb.
-  g.strokeStyle = '#F2EDE4';
+  g.strokeStyle = state.drawing.ink;
   g.lineWidth = 2;
   for (const x of [m.x, end]) {
     g.beginPath(); g.moveTo(x, m.y - 12); g.lineTo(x, m.y + m.height + 10); g.stroke();
   }
-  if (labels) {
-    label(g, 'Kerb', m.x, m.y - 24);
-    label(g, 'Kerb', end, m.y - 24, 'right');
-  }
   if (measured) {
-    g.strokeStyle = '#A9A296'; g.lineWidth = 1;
+    // Keep every tick, but space the horizontal labels by their measured width.
+    g.font = state.drawing.font;
+    const tick = value => formatClaim({ ...metreClaim(value), digits: 0 });
+    // End labels face inward. Choose equal intervals that leave them clear.
+    const spacing = g.measureText(tick(m.total)).width * 1.5 + 6;
+    let stride = Math.ceil(spacing / m.scale);
+    while (stride < m.total && m.total % stride !== 0) stride++;
+    g.strokeStyle = state.drawing.ink;
+    g.lineWidth = 1;
     for (let value = 0; value <= m.total; value += 1) {
       const x = m.x + value * m.scale;
-      g.beginPath(); g.moveTo(x, m.y - 6); g.lineTo(x, m.y - 13); g.stroke();
-      g.save(); g.translate(x, m.y - 40); g.rotate(-Math.PI / 2);
-      label(g, formatClaim({ ...metreClaim(value), digits: 0 }), 0, 0);
-      g.restore();
+      g.beginPath(); g.moveTo(x, m.y - 5); g.lineTo(x, m.y - 13); g.stroke();
+      const endpoint = value === 0 || value === m.total;
+      if (endpoint || value % stride === 0) {
+        label(g, tick(value), x, m.y - 24, value === 0 ? 'left' : endpoint ? 'right' : 'center');
+      }
     }
   }
   if (labels) {
-    const y = m.y + m.height + 64;
-    // A one-metre scale bar uses the same metres-to-pixels mapping as the street.
-    g.strokeStyle = '#F2EDE4'; g.lineWidth = 2;
-    g.beginPath(); g.moveTo(m.x, y); g.lineTo(m.x + m.scale, y); g.stroke();
-    label(g, formatClaim({ ...metreClaim(1), digits: 0 }), m.x, y + 19);
-    if (r.id === 'b4') label(g, 'Hypothetical allocation', end, y + 19, 'right');
+    const y = m.y + m.height + 26;
+    label(g, 'Kerb', m.x, y);
+    label(g, 'Kerb', end, y, 'right');
+    const mid = (m.x + end) / 2;
+    const left = mid - m.scale / 2;
+    const right = mid + m.scale / 2;
+    g.strokeStyle = state.drawing.ink;
+    g.lineWidth = 1;
+    g.beginPath();
+    g.moveTo(left, y); g.lineTo(right, y);
+    for (const x of [left, right]) {
+      g.moveTo(x, y - 4); g.lineTo(x, y + 4);
+    }
+    g.stroke();
+    label(g, formatClaim({ ...metreClaim(1), digits: 0 }), mid, y - 6, 'center');
   }
   g.restore();
   // Inspectable geometry used by resize verification, not a second source of data.
@@ -374,7 +458,7 @@ const PAINTERS = [
     section(g, r, { labels: false });
     const m = sectionGeometry();
     const x = lerp(m.x, m.x + m.total * m.scale - m.height, r.eased);
-    g.fillStyle = '#D8A24A';
+    g.fillStyle = state.drawing.asphalt;
     g.fillRect(x, m.y + m.height * 0.25, m.height, m.height * 0.5);
   },
   (g, r) => section(g, r, { measured: true, reveal: r.eased }),
@@ -402,6 +486,7 @@ function buildTextRoute(story) {
   const claims = { ...story.claims, other: state.measured.other };
   for (const [key, claim] of Object.entries(claims)) {
     const row = document.createElement('div');
+    if (key === story.anchor) row.className = 'anchor';
     const dt = document.createElement('dt');
     dt.textContent = claim.label || key;
     const dd = document.createElement('dd');

@@ -17,7 +17,7 @@ One unchecked box per phase. The first unchecked box is the current phase, and
 - [x] **P01 spine** — verify six beats, one anchor and two supporting claims. Preserve placeholders.
 - [x] **P02 stage** — one pinned stage, one scroll driver, six scenes, plain shapes
 - [x] **P03 data** — every numeral bound to a claim; audit empty
-- [ ] **P04 type** — scale, measure, weight, one accent colour
+- [x] **P04 type** — scale, measure, weight, one accent colour
 - [ ] **P05 motion** — what moves, how far, how fast, what never moves
 - [ ] **P06 craft** — composition, rhythm, 320 px, 1440 px, six captures
 - [ ] **P07 claim check** — anchor recomputed by hand and compared
@@ -39,13 +39,13 @@ A gate is `PASS` only when you ran it and saw it pass. `NOT_RUN` is honest.
 
 ## Status
 
-P01 completed, committed as `5889b13` and pushed to origin/master. P02 implementation and Codex browser checks complete (2026-12-23): six scenes, scaled section, kerbs, scale bar, hypothetical allocation interaction. Vectors and probe checks 6/7/8 PASS. Full probe 11/12; only check 3 FAIL (3 commits, minimum 5). P02 complete at Ece’s request: prepared by Ece with Codex assistance, reviewed by Beyza (reported by Ece), gates executed by Codex instead of the independent student rerun. Student-run requirement remains unfulfilled; substitution disclosed; details in docs/evidence/P02_stage.md. P03 finalized at user request using Codex review and passing phase gates. Independent student review and rerun unverified. See docs/evidence/P03_data.md. P04-P11 NOT_RUN.
+P01 completed, committed as `5889b13` and pushed to origin/master. P02 implementation and Codex browser checks complete (2026-12-23): six scenes, scaled section, kerbs, scale bar, hypothetical allocation interaction. Vectors and probe checks 6/7/8 PASS. Full probe 11/12; only check 3 FAIL (3 commits, minimum 5). P02 complete at Ece’s request: prepared by Ece with Codex assistance, reviewed by Beyza (reported by Ece), gates executed by Codex instead of the independent student rerun. Student-run requirement remains unfulfilled; substitution disclosed; details in docs/evidence/P02_stage.md. P03 finalized at user request using Codex review and passing phase gates. Independent student review and rerun unverified. See docs/evidence/P03_data.md. P04 finalized at user request with Codex verification. Independent student review and gate rerun pending. Five widths PASS, checks 9 and 12 PASS, full probe 12/12. See docs/evidence/P04_type.md. P05-P11 NOT_RUN.
 
 ## Next action
 
 <!-- One sentence. What the next session should do, and in which folder. -->
 
-Stop after P03. Await explicit instructions before starting P04.
+Record independent P04 review and gate results when available. Stop before P05.
 
 ## Risks, in the order they will bite
 

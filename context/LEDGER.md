@@ -24,3 +24,6 @@ Taken from Mapping the Shadows (Techniques Atlas): hold geometry fixed and chang
 
 ## 2026-12-24 P03 allocation
 Use the measured section for the baseline and the trade claim for the hypothetical transfer. Subtract in tenths of a metre so both displayed widths always sum to the kerb-to-kerb total. Reject out-of-range inputs before rounding. Reset restores the example at the current scroll position.
+
+## 2026-12-24 P04 typography
+The revised user palette supersedes the terracotta draft. Use Outfit Bold for headings, Urbanist for copy and mono for section dimensions. Bundle both requested fonts and OFL licenses locally. Show yellow only for hypothetical released vehicle width. Planting symbols and paving illustrate other uses without introducing measured widths.
