@@ -108,3 +108,7 @@ Ece clarified: “p02 de hazırlayan benim, arkdaşım kontrol etti”. P02 driv
 ### P02 final delegated gate — 2026-12-23
 
 Ece requested Codex run the checks instead of Beyza and record the outcome. Ece confirmed Beyza inspected the page/changes but did not run commands. Codex reran vectors and probe checks 6/7/8: PASS, exit 0. P02 marked complete at user request with explicit substitution: tests executed by Codex, not Beyza. The independent-student command-run requirement is not claimed fulfilled. No P02 commit/push or P03 work.
+
+### P03 data - 2026-12-24
+
+Requested P03 only, preserving case data, shares and measured anchor. Codex bound the hypothetical transfer to story.json and tested conservation, rejected widths and missing-source recovery. Vectors and probe 6-9 PASS. Full probe 11/12 due to commit count. See docs/evidence/P03_data.md. The user subsequently requested finalization and commit as "P03: data". Codex reran the gates and recorded the review limits. P04 remains untouched.

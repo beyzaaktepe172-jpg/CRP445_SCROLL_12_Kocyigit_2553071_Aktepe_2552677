@@ -13,9 +13,7 @@ import {
   formatClaim, auditClaims,
 } from './engine.js';
 
-const STORY_URL = new URL('../story.json', import.meta.url).href;
-
-const dom = {
+const dom = typeof document === 'undefined' ? {} : {
   stage: document.getElementById('stage'),
   allocationControl: document.getElementById('allocation-control'),
   allocation: document.getElementById('allocation'),
@@ -40,7 +38,7 @@ const dom = {
   textBack: document.getElementById('text-back'),
 };
 
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const reduced = dom.stage && matchMedia('(prefers-reduced-motion: reduce)');
 
 const state = {
   stage: dom.stage,
@@ -57,20 +55,21 @@ const state = {
 };
 
 // ── boot ────────────────────────────────────────────────────────────────────
-boot();
+if (dom.stage) boot();
 
 async function boot() {
   let story;
   try {
-    story = await fetchJson(STORY_URL);
+    story = (await import('../story.json', { with: { type: 'json' } })).default;
+    const problems = auditClaims(story);
+    if (problems.length) throw new Error('story.json failed the claims audit:\n- ' + problems.join('\n- '));
+    state.measured = allocate(story);
+    const transfer = story.claims['street.transfer_m'].value;
+    if (!Number.isFinite(transfer) || transfer < 0 || transfer > state.measured.vehicle.value) {
+      throw new RangeError('Invalid street.transfer_m for the measured lane');
+    }
   } catch (err) {
     fail(err);
-    return;
-  }
-
-  const problems = auditClaims(story);
-  if (problems.length) {
-    fail(new Error('story.json failed the claims audit:\n- ' + problems.join('\n- ')));
     return;
   }
 
@@ -108,13 +107,6 @@ async function boot() {
   resize();
   onScroll();
   draw();
-}
-
-function fetchJson(url) {
-  return fetch(url, { cache: 'no-store' }).then((r) => {
-    if (!r.ok) throw new Error(`${url} returned ${r.status}`);
-    return r.json();
-  });
 }
 
 function fail(err) {
@@ -169,6 +161,7 @@ function draw() {
     state.lastIndex = r.index;
     applyBeat(r);
   }
+  state.current = scenarioAllocation(state.story, r, state.allocation);
   renderScene(r);
   paintText(r);
 }
@@ -193,6 +186,13 @@ function paintText(r) {
   const claimKey = beat.claims && beat.claims[0];
   const claim = claimKey ? state.story.claims[claimKey] : null;
 
+  if (r.id === 'b4' || r.id === 'b5') {
+    dom.counter.style.opacity = '0';
+    dom.counterValue.textContent = dom.counterUnit.textContent = '';
+    dom.lede.textContent = beat.line;
+    dom.attrib.textContent = allocationText(state.current, 'Hypothetical');
+    return;
+  }
   if (!claim) {
     dom.counterValue.textContent = '';
     dom.counterUnit.textContent = '';
@@ -238,13 +238,39 @@ function renderScene(r) {
   PAINTERS[r.index](g, r);
 }
 
-// Metres are converted exactly once per canvas size; all frames share this section.
+// Round once to the slider precision, then subtract in integer steps.
+export function allocate(story, width = story.claims['street.lane_m'].value) {
+  const row = story.claims['street.row_m'];
+  const lane = story.claims['street.lane_m'];
+  const total = row.value;
+  if (!Number.isFinite(total) || total <= 0) throw new RangeError('Invalid street.row_m');
+  if (!Number.isFinite(width) || width < 0 || width > total) {
+    throw new RangeError('Vehicle width outside street.row_m (check street.lane_m)');
+  }
+  if (!Number.isInteger(lane.digits) || lane.digits < 0 || lane.digits !== row.digits) {
+    throw new RangeError('Expected matching street width precision');
+  }
+  const factor = 10 ** lane.digits;
+  if (!Number.isSafeInteger(total * factor)) throw new RangeError('Invalid street.row_m precision');
+  const used = Math.round(width * factor);
+  const remaining = Math.round(total * factor) - used;
+  const source = 'Derived from ' + row.source + ' and the vehicle allocation';
+  return {
+    total,
+    vehicle: { ...lane, value: used / factor },
+    other: { ...row, label: 'width for other uses', source, value: remaining / factor },
+  };
+}
+
+function allocationText({ vehicle, other }, label) {
+  return `${label} · Vehicles ${formatClaim(vehicle)} · Other uses ${formatClaim(other)}`;
+}
+
 function sectionGeometry() {
-  const total = Number(state.story.claims['street.row_m'].value);
-  const lane = Number(state.story.claims['street.lane_m'].value);
+  const { total } = state.measured;
   const x = state.w * 0.09;
   const scale = (state.w - x * 2) / total;
-  return { total, lane, x, scale, y: state.h * (state.h < 650 ? 0.34 : 0.43), height: state.h * 0.075 };
+  return { total, x, scale, y: state.h * (state.h < 650 ? 0.34 : 0.43), height: state.h * 0.075 };
 }
 function metreClaim(value) {
   const base = state.story.claims['street.row_m'];
@@ -256,10 +282,13 @@ function setupAllocation(story) {
   dom.allocation.step = Math.pow(10, -story.claims['street.lane_m'].digits);
   dom.allocation.value = story.claims['street.lane_m'].value;
   dom.allocation.addEventListener('input', () => {
-    const n = Number(dom.allocation.value);
-    if (!Number.isFinite(n) || n < 0 || n > Number(dom.allocation.max)) return;
-    state.allocation = n;
-    dom.allocation.setAttribute('aria-valuetext', formatClaim(metreClaim(n)) + ' — hypothetical');
+    try {
+      state.allocation = allocate(story, dom.allocation.valueAsNumber).vehicle.value;
+    } catch (error) {
+      if (!(error instanceof RangeError)) throw error;
+      dom.allocation.value = state.current.vehicle.value;
+      return;
+    }
     scheduleDraw();
   });
   dom.allocationReset.addEventListener('click', () => {
@@ -267,11 +296,14 @@ function setupAllocation(story) {
     scheduleDraw();
   });
 }
-function scenarioWidth(r, m) {
-  // One SI metre, specified by the case studio board, is an illustrative transfer.
-  if (r.id !== 'b4' && r.id !== 'b5') return m.lane;
-  if (state.allocation !== null) return state.allocation;
-  return m.lane - (r.id === 'b5' ? 1 : r.eased);
+export function scenarioAllocation(story, r, override = null) {
+  const measured = allocate(story);
+  if (r.id !== 'b4' && r.id !== 'b5') return measured;
+  const transfer = story.claims['street.transfer_m'].value;
+  const amount = transfer * (r.id === 'b5' ? 1 : r.eased);
+  const scenario = allocate(story, override ?? (measured.vehicle.value - amount));
+  scenario.vehicle.source = 'Hypothetical allocation within ' + story.claims['street.row_m'].source;
+  return scenario;
 }
 function label(g, text, x, y, align = 'left') {
   g.fillStyle = '#F2EDE4';
@@ -281,7 +313,7 @@ function label(g, text, x, y, align = 'left') {
 }
 function section(g, r, { measured = false, budget = false, reveal = 1, labels = true, fill = 1 } = {}) {
   const m = sectionGeometry();
-  const lane = scenarioWidth(r, m);
+  const lane = state.current.vehicle.value;
   const end = m.x + m.total * m.scale;
   g.save();
   g.beginPath();
@@ -293,8 +325,8 @@ function section(g, r, { measured = false, budget = false, reveal = 1, labels = 
     g.fillStyle = '#D8A24A';
     g.fillRect(m.x, m.y, lane * m.scale * fill, m.height);
     if (labels) {
-      label(g, 'Vehicles', m.x, m.y + m.height + 22);
-      label(g, 'Other uses', end, m.y + m.height + 22, 'right');
+      label(g, 'Vehicles ' + formatClaim(state.current.vehicle), m.x, m.y + m.height + 22);
+      label(g, 'Other uses ' + formatClaim(state.current.other), end, m.y + m.height + 22, 'right');
     }
   }
   // Kerbs stay at the measured boundaries; the internal edge is an allocation, not a kerb.
@@ -330,10 +362,11 @@ function section(g, r, { measured = false, budget = false, reveal = 1, labels = 
   dom.canvas.dataset.pixelsPerMetre = String(m.scale);
   dom.canvas.dataset.totalPixels = String(m.total * m.scale);
   dom.canvas.dataset.vehiclePixels = String(lane * m.scale);
+  dom.canvas.dataset.otherPixels = String(state.current.other.value * m.scale);
   dom.canvas.dataset.beat = r.id;
   if (r.id === 'b4') {
     dom.allocation.value = lane;
-    dom.allocation.setAttribute('aria-valuetext', formatClaim(metreClaim(lane)) + ' — hypothetical');
+    dom.allocation.setAttribute('aria-valuetext', allocationText(state.current, 'Hypothetical'));
   }
 }
 const PAINTERS = [
@@ -365,7 +398,9 @@ function buildTextRoute(story) {
   }
 
   dom.textClaims.innerHTML = '';
-  for (const [key, claim] of Object.entries(story.claims)) {
+  const example = scenarioAllocation(story, { id: 'b5' });
+  const claims = { ...story.claims, other: state.measured.other };
+  for (const [key, claim] of Object.entries(claims)) {
     const row = document.createElement('div');
     const dt = document.createElement('dt');
     dt.textContent = claim.label || key;
@@ -374,6 +409,7 @@ function buildTextRoute(story) {
     if (claim.source) {
       const em = document.createElement('em');
       em.textContent = claim.source;
+      if (key === 'street.transfer_m') em.textContent += ' · ' + allocationText(example, 'Example');
       dd.append(em);
     }
     row.append(dt, dd);

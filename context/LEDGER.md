@@ -21,3 +21,6 @@ Undo cost: low before P03.
 
 ## 2026-12-23 P02 one section, one parameter
 Taken from Mapping the Shadows (Techniques Atlas): hold geometry fixed and change one parameter. Refused from Lusion: the maximal studio effects and asset pipeline; the Atlas explicitly offers nothing structural to borrow. Read the Atlas accounts, not the live reference sites. One width-based scale serves kerbs, ticks, vehicle band and scale bar. Remaining space is other uses, not an invented measured footway. The street board's default transfer is one SI metre and is explicitly hypothetical. No typography polish or P03 fault testing in this phase.
+
+## 2026-12-24 P03 allocation
+Use the measured section for the baseline and the trade claim for the hypothetical transfer. Subtract in tenths of a metre so both displayed widths always sum to the kerb-to-kerb total. Reject out-of-range inputs before rounding. Reset restores the example at the current scroll position.

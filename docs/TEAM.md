@@ -22,7 +22,7 @@ P01 driver: Beyza Aktepe; reviewer: Ece Koçyiğit (confirmed 2026-12-23). Ece i
 | P00 setup | | |
 | P01 spine | Beyza Aktepe | Ece Koçyiğit — independent vectors PASS; content/diff inspection delegated to Codex |
 | P02 stage | Ece Koçyiğit — Codex implementation assistance | Beyza Aktepe — page/diff review confirmed by Ece; gates run by Codex at Ece’s request, not by Beyza |
-| P03 data | | |
+| P03 data | Codex implementation assistance, student driver unconfirmed | Codex reviewed the diff and ran the gates. Independent student review unverified. |
 | P04 type | | |
 | P05 motion | | |
 | P06 craft | | |

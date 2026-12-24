@@ -66,7 +66,7 @@
       "start": 0.68,
       "end": 0.86,
       "line": "Give a metre back. Show what changes.",
-      "claims": [],
+      "claims": ["street.transfer_m"],
       "scene": {
         "kind": "stack",
         "parts": [
@@ -98,6 +98,13 @@
       "unit": "%",
       "digits": 0,
       "source": "Measured cross-sections, ten streets, share of right-of-way width"
+    },
+    "street.transfer_m": {
+      "label": "hypothetical width returned to other uses",
+      "value": 1,
+      "unit": "m",
+      "digits": 0,
+      "source": "Illustrative transfer from the measured moving lane in The trade"
     },
     "street.row_m": {
       "label": "right-of-way width",
