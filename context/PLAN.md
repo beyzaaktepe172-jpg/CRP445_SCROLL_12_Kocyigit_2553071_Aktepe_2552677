@@ -20,7 +20,7 @@ One unchecked box per phase. The first unchecked box is the current phase, and
 - [x] **P04 type** — scale, measure, weight, one accent colour
 - [x] **P05 motion** — what moves, how far, how fast, what never moves
 - [x] **P06 craft** — composition, rhythm, 320 px, 1440 px, six captures
-- [ ] **P07 claim check** — anchor recomputed by hand and compared
+- [x] **P07 claim check** — anchor recomputed by hand and compared
 - [ ] **P08 performance** — bytes under budget, no long task over 100 ms
 - [ ] **P09 accessibility** — keyboard path, focus order, contrast, text route
 - [ ] **P10 harden** — break it on purpose; write the recovery files
@@ -39,13 +39,13 @@ A gate is `PASS` only when you ran it and saw it pass. `NOT_RUN` is honest.
 
 ## Status
 
-P01 completed, committed as `5889b13` and pushed to origin/master. P02 implementation and Codex browser checks complete (2026-12-23): six scenes, scaled section, kerbs, scale bar, hypothetical allocation interaction. Vectors and probe checks 6/7/8 PASS. Full probe 11/12; only check 3 FAIL (3 commits, minimum 5). P02 complete at Ece’s request: prepared by Ece with Codex assistance, reviewed by Beyza (reported by Ece), gates executed by Codex instead of the independent student rerun. Student-run requirement remains unfulfilled; substitution disclosed; details in docs/evidence/P02_stage.md. P03 finalized at user request using Codex review and passing phase gates. Independent student review and rerun unverified. See docs/evidence/P03_data.md. P04 finalized at user request with Codex verification. Independent student review and gate rerun pending. Five widths PASS, checks 9 and 12 PASS, full probe 12/12. See docs/evidence/P04_type.md. P05 finalized at user request with Codex verification. Independent student review and gate rerun pending. Checks 9/10/12 and full probe PASS. See docs/evidence/P05_motion.md. P06 finalized at user request with Codex verification (2026-12-25). Independent student review and gate rerun pending. Three editable scenarios and four uses tested at five widths. Six captures, checks 6-12 and full probe PASS. See docs/evidence/P06_craft.md. Latest P06 visual refinement (2026-12-25): opening, drawing field, anchor badge, transfer highlight and font/layout timing fix complete. Five widths and six refreshed captures PASS; full probe 12/12. Student report of working interactions predates this refinement; no independent review of the latest revision is claimed. P07-P11 NOT_RUN.
+P01 completed, committed as `5889b13` and pushed to origin/master. P02 implementation and Codex browser checks complete (2026-12-23): six scenes, scaled section, kerbs, scale bar, hypothetical allocation interaction. Vectors and probe checks 6/7/8 PASS. Full probe 11/12; only check 3 FAIL (3 commits, minimum 5). P02 complete at Ece’s request: prepared by Ece with Codex assistance, reviewed by Beyza (reported by Ece), gates executed by Codex instead of the independent student rerun. Student-run requirement remains unfulfilled; substitution disclosed; details in docs/evidence/P02_stage.md. P03 finalized at user request using Codex review and passing phase gates. Independent student review and rerun unverified. See docs/evidence/P03_data.md. P04 finalized at user request with Codex verification. Independent student review and gate rerun pending. Five widths PASS, checks 9 and 12 PASS, full probe 12/12. See docs/evidence/P04_type.md. P05 finalized at user request with Codex verification. Independent student review and gate rerun pending. Checks 9/10/12 and full probe PASS. See docs/evidence/P05_motion.md. P06 finalized at user request with Codex verification (2026-12-25). Independent student review and gate rerun pending. Three editable scenarios and four uses tested at five widths. Six captures, checks 6-12 and full probe PASS. See docs/evidence/P06_craft.md. Latest P06 visual refinement (2026-12-25): opening, drawing field, anchor badge, transfer highlight and font/layout timing fix complete. Five widths and six refreshed captures PASS; full probe 12/12. Student report of working interactions predates this refinement; no independent review of the latest revision is claimed. P07 complete: Ece calculator 67.777777 % and Beyza Excel 67.777778 % (reported by Ece) both round to 68 %. Technical reverse check and page/source comparison PASS; vectors and full probe rerun PASS (12/12). Student command rerun/final diff review unverified; no commit/push. See docs/HANDCHECK.md and docs/evidence/P07_handcheck.md. P08-P11 NOT_RUN.
 
 ## Next action
 
 <!-- One sentence. What the next session should do, and in which folder. -->
 
-P06 visual refinement complete with refreshed captures and passing automated checks. Await review/commit of the latest visual revision; do not start P07 without request.
+P07 records complete; await final review and a request to commit or start P08. P06 refinement is committed/pushed as 3042f93.
 
 ## Risks, in the order they will bite
 

@@ -153,3 +153,23 @@ Prompt: Ece requested richer visuals inspired by Lusion while preserving scale/r
 Door: Codex desktop app, local terminal and temporary Playwright tooling with installed Chrome.
 Changed: src/atmosphere.js (new local visual helpers), src/app.js, src/section.js, styles/stage.css, six docs/screenshots PNGs and P06 bookkeeping. Existing staged P02 record changes were preserved. No story, reference, engine, checker or dependency changes.
 Result: editorial opening, soft drafting grid and sweep, anchor badge, deterministic window details, and a measured-to-proposed width-transfer highlight. A reproducibility failure exposed a caption/font layout race, fixed before the final run. Five-width captures and geometry, three-width scenarios/four sliders/reset/text/reduced-motion, offline and reproducibility PASS. Node model tests 4/4, vectors PASS, selected probe PASS, full probe 12/12. P06 marked complete; latest independent student visual review is not claimed. No commit/push or P07 work.
+
+
+## 2026-12-25 P07 hand check
+
+Prompt: Ece requested discarding the three pending P02 record edits, explaining P07, performing its checks and guiding the students through their parts.
+Door: Codex desktop app, local terminal and Chrome verification.
+Plan: verify supplied width inputs, anchor arithmetic, rounding, reverse calculation and rendered source/value. Collect each student's independently performed calculation; do not fill student methods on their behalf. The supplied card values are not raw ten-street survey observations.
+Status: IN_PROGRESS; student calculations requested. No P08 work or commit/push authorized for P07.
+
+
+### P07 technical checks completed — 2026-12-25
+
+Codex used Fraction and Decimal to verify 610/9 % rounding to 68 %, reverse width 12.24 m, difference +0.04 m (+0.327868852… %). Verified rendered stage/text value, source and scale ratio in Chrome. Vectors PASS. Prepared HANDCHECK and P07 evidence with student entries explicitly pending. No raw ten-street observations exist in the supplied contract, so no fresh dataset verification is claimed. Discarded only the three pending P02 record edits as requested, preserving committed evidence. P07 remains open awaiting student results; no P08 work or commit/push.
+
+
+### 2026-12-25 P07 student results and closure
+
+Prompt: Ece reported her calculator result and Beyza’s Excel formula/display, and asked to record them and complete P07.
+Student evidence: Ece — calculator, 12.2 ÷ 18 × 100, 67.777777 %, rounded 68 %. Beyza — Excel C2 =A2/B2, six-decimal percentage 67.777778 %, D2 zero-decimal percentage 68 %, as reported by Ece. No workbook inspection claimed.
+Result: both match the card at whole-percent precision. Updated HANDCHECK, P07 evidence, PLAN and TEAM. Codex reran vectors and full probe: PASS, 12/12. P07 marked complete; final student command/diff review remains unverified. No implementation change, commit/push or P08 work.
