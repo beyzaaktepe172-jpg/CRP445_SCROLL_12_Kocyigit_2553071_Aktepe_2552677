@@ -13,6 +13,7 @@ import {
   formatClaim, auditClaims,
 } from './engine.js';
 import { controls, designModel, modes } from './design.js';
+import { field, transferBand } from './atmosphere.js';
 import { buildingLine, elevation, paintStreet, compare } from './section.js';
 
 const dom = typeof document === 'undefined' ? {} : {
@@ -113,6 +114,8 @@ async function boot() {
   window.addEventListener('keydown', onKey);
 
   resize();
+  // Local fonts can change grid tracks after boot; measure the settled layout.
+  document.fonts?.ready.then(() => { if (!state.textMode) resize(); });
 }
 
 function fail(err) {
@@ -175,8 +178,10 @@ function draw() {
     updateDesign(state.proposal);
   }
   state.current = state.measured;
-  renderScene(r);
   paintText(r);
+  // Measure after current captions/controls have laid out, never the previous beat.
+  state.captionTop = dom.lede.parentElement.offsetTop;
+  renderScene(r);
 }
 
 function applyBeat(r) {
@@ -188,6 +193,7 @@ function applyBeat(r) {
   });
   const comparing = r.id === 'b4' || r.id === 'b5';
   dom.stage.classList.toggle('comparing', comparing);
+  dom.stage.dataset.beat = r.id;
   dom.pair.hidden = dom.allocationControl.hidden = !comparing;
   state.captionTop = dom.lede.parentElement.offsetTop;
   if (beat.claims && beat.claims.length) {
@@ -207,7 +213,9 @@ function paintText(r) {
     dom.counter.style.opacity = '0';
     dom.counterValue.textContent = dom.counterUnit.textContent = '';
     dom.lede.textContent = beat.line;
-    dom.attrib.textContent = 'Hypothetical design. Hatching groups existing other uses.';
+    const released = state.measured.vehicle.value - state.proposal.edge;
+    const width = { ...state.story.claims['street.row_m'], value: Math.abs(released) };
+    dom.attrib.textContent = 'Hypothetical · ' + (released >= 0 ? 'Width released: ' : 'Extra vehicle width: ') + formatClaim(width);
     return;
   }
   if (!claim) {
@@ -418,7 +426,9 @@ function comparison(g, r) {
   const rise = Math.max(1, Math.min(available - height - 9, scale * 15));
   rects.forEach(({ left, top }, i) => {
     const m = { x: left, y: top + available - height - 5, scale, total, height, rise };
+    field(g, { ...m, top: top + 6 }, m.x + total * scale, state.drawing);
     compare(g, m, state.drawing, state.measured.vehicle.value, i ? state.proposal : null);
+    if (i) transferBand(g, m, state.measured.vehicle.value, state.proposal.edge, state.drawing);
     comparisonRuler(g, m);
   });
   Object.assign(dom.canvas.dataset, {
@@ -452,6 +462,7 @@ function section(g, r, { dimension = 0, ruler = 0, street = 0 } = {}) {
   const width = end - m.x;
   const edge = m.x + lane * m.scale;
   const top = m.y - m.rise - 9;
+  field(g, m, end, state.drawing, r.eased, r.first);
   buildingLine(g, m, end, state.drawing);
   elevation(g, m, edge, end, state.drawing);
   g.fillStyle = state.drawing.sidewalk;

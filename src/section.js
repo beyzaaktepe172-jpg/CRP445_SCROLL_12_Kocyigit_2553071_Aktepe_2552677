@@ -27,6 +27,11 @@ export function buildingLine(g, m, end, p) {
     if (w > 2) g.strokeRect(x + .4, -h - .4, 1, .4);
     for (let floor = 2; floor < h; floor++) {
       for (let col = .35; col < w - .75; col += 1) {
+        // Deterministic window rhythm; no survey or occupancy is implied.
+        if ((Math.round(col * 10) + floor + i) % 4 === 0) {
+          g.save();g.globalAlpha = .12;g.fillStyle = p.accent;
+          g.fillRect(x + col, -floor - .55, .57, .65);g.restore();
+        }
         g.strokeRect(x + col, -floor - .55, .57, .65);
       }
     }

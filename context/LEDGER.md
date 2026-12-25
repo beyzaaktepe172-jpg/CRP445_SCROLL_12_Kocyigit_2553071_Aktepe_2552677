@@ -74,3 +74,10 @@ Balanced Street moves 1 m from planting to the single clear sidewalk. Walking in
 [Jim (2013)](https://doi.org/10.1007/s11252-012-0268-x) discusses soil constraints on urban trees in compact cities. [North et al. (2017)](https://doi.org/10.1016/j.ufug.2017.03.029) found that planting-space width influenced street tree growth after sidewalk replacement. Reserving a distinct strip makes room for roots alongside a clear walking path. Width alone cannot establish usable soil volume or tree suitability. Both 2.5 m and the 1.5 m warning threshold are project choices. These papers inform the design only and supply no measured case data.
 
 Both rulers share the smaller panel's pixels per metre, with thin #8BA4BC ticks every metre. Narrow displays space the numbers farther apart and match segment swatches to the controls. Manual edits show Custom Scenario until a preset is selected or Reset restores the last selection. Orange icons and text flag shortfalls without covering the section colours.
+
+
+## 2026-12-25 P06 visual enrichment
+
+Chosen: borrow Lusion's emphasis on a deliberate visual stage and varying visual focus, using an editorial opening, light drafting field, strong anchor badge and a width-transfer marker. Keep the existing local fonts, palette, measured kerbs, data and equal-scale comparison. The drafting grid and window details are illustrative, not survey evidence. The transfer marker uses existing measured/proposed widths.
+Rejected: camera zoom on the measured section, copied portfolio assets, heavy 3D dependencies, autoplay loops and effects behind labels. The visual treatment must leave the ruler and reading route legible. Lusion reference: https://lusion.co/ (earlier accessible official text describes design, motion, 3D and interactive experiences); no claim of copying or fully reproducing its live effects.
+Verification: five-width browser/capture run, three-width full control run, offline, reduced-motion route and deterministic screenshots PASS. A font/caption layout race was detected and corrected. No P07 work.

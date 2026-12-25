@@ -377,3 +377,39 @@ body {
   .pair p { min-height: 2.7em; }
   .segments { display: grid; grid-template-columns: repeat(2, auto); row-gap: 0; }
 }
+
+/* P06: a calm editorial stage with scroll-resolved visual chapters. */
+body {
+  background: radial-gradient(ellipse at 15% 8%, #FAFCFF 0%, transparent 62%), var(--paper);
+}
+.stage {
+  background: radial-gradient(ellipse at 75% 35%, #FAFCFF88, transparent 65%);
+}
+.stage[data-beat="b0"] {
+  background: radial-gradient(ellipse at 72% 40%, #FAFCFF 0%, #D8E8F500 60%);
+}
+.stage[data-beat="b0"] .chapter {
+  font-size: clamp(2.25rem, 9vw, 8rem);
+  max-width: 9ch;
+  line-height: .92;
+}
+.stage[data-beat="b0"] .lede { font-weight: 600; }
+.stage[data-beat="b3"] .counter.anchor {
+  background: var(--ink);
+  color: var(--marking);
+  padding: .22em .28em;
+  border-radius: .12em;
+  box-shadow: .12em .12em 0 #8BA4BC55;
+}
+.pair section { border-top-width: 2px; }
+.pair section + section { border-color: var(--accent); }
+.design-bar select, .ghost { border-radius: .18rem; }
+.mode input { accent-color: var(--use); }
+.ghost:hover { box-shadow: 0 2px 0 #192C5420; }
+.text-route { background: var(--paper); }
+@media (min-width: 900px) {
+  .stage[data-beat="b0"] .lede { font-size: clamp(1.25rem, 2vw, 2rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}

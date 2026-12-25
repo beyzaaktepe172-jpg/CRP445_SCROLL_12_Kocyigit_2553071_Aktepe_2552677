@@ -145,3 +145,11 @@ Requested matching metre rulers, proposed widths, revised Balanced Street, plant
 ### P06 finalization, 2026-12-25
 
 The user requested all tests and commit `P06: craft`. Codex repeated the automated and browser checks and finalized the phase records. Independent student review and gate rerun remain pending. P07 was not started.
+
+
+## 2026-12-25 P06 visual enrichment
+
+Prompt: Ece requested richer visuals inspired by Lusion while preserving scale/readability, then tests and completion of P06.
+Door: Codex desktop app, local terminal and temporary Playwright tooling with installed Chrome.
+Changed: src/atmosphere.js (new local visual helpers), src/app.js, src/section.js, styles/stage.css, six docs/screenshots PNGs and P06 bookkeeping. Existing staged P02 record changes were preserved. No story, reference, engine, checker or dependency changes.
+Result: editorial opening, soft drafting grid and sweep, anchor badge, deterministic window details, and a measured-to-proposed width-transfer highlight. A reproducibility failure exposed a caption/font layout race, fixed before the final run. Five-width captures and geometry, three-width scenarios/four sliders/reset/text/reduced-motion, offline and reproducibility PASS. Node model tests 4/4, vectors PASS, selected probe PASS, full probe 12/12. P06 marked complete; latest independent student visual review is not claimed. No commit/push or P07 work.

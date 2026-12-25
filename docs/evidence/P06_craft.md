@@ -148,3 +148,37 @@ for(const scale of [7.4314,8.7083,33.4401,59.4488]){
 console.log('PASS: fixed transforms and single sidewalk and planting strip for 20 drawings');
 '@ | node --input-type=module
 ```
+
+
+## P06 visual enrichment — 2026-12-25 (latest verification)
+
+Requested by Ece after reporting all existing browser interactions worked. That user report predates these visual changes and is not presented as a review of this final version.
+
+### Changes
+
+- Opening: larger editorial title, quiet depth through local CSS gradients and a framed illustration field.
+- Measurement scenes: subtle unlabelled drafting grid, registration marks and a scroll-resolved sweep. This field is illustrative, not an added measurement axis.
+- Anchor: high-contrast measured-share badge. Original value/source and scale unchanged.
+- Comparison: a highlighted band and directional marker span the difference between measured and proposed vehicle width; the caption reports released width (or extra vehicle width) through formatClaim. The numeric difference is derived from the existing model, not another dataset.
+- Skyline: deterministic window details; object dimensions, kerb locations, proposal inputs and metre-to-pixel equations unchanged.
+- Fixed a real layout-timing defect found by repeated screenshots: paint current captions before reading drawing geometry, and remeasure after local fonts settle. This prevents earlier-beat text layout affecting the next drawing.
+- New local src/atmosphere.js contains only presentation helpers. No new dependency, remote resource, clock-driven loop or second scroll driver. P07 not started.
+
+### PASS — current verification
+
+Chrome, headless, installed local browser:
+
+- Six beats at 320x568, 375x780, 768x1024, 1440x900 and 2560x1440. No horizontal overflow; footer remains inside the viewport.
+- At 320x568, 375x780 and 1440x900: all three presets, all four sliders at minimum and maximum, constant total width, three warnings when a single use takes the whole width, and Reset to each selected preset PASS.
+- Text-route round trip and reduced-motion route/preset selection PASS at those three sizes. No page errors.
+- Single-section scales remain 14.577778, 17.083333, 34.986667, 65.6 and 116.622222 CSS px/m at the five widths. Anchor vehicle/total ratio remains 12.2/18. Comparison still uses its unchanged shared scale.
+- Same trade progress after reload: byte-identical canvas after the layout fix. Coda remains byte-identical after a delay.
+- External requests blocked throughout the final capture run; after loading, Chrome offline mode still allowed scenario selection and keyboard slider editing. PASS.
+- Refreshed all six named PNGs in docs/screenshots at the previously documented positions. Reviewed desktop opening, budget, anchor, comparison, text route and mobile anchor; also checked a 320px comparison capture. Scale bars, sources and comparison readouts remain visible.
+- `node --test tests/allocation.mjs`: 4 tests PASS.
+- `node tools/vectors.mjs`: All vectors pass.
+- `node tools/probe.mjs . --checks 6,7,8,9,10,11,12`: PASS.
+- `node tools/probe.mjs .`: 12/12 PASS (8 commits at verification).
+- `git diff --check`: PASS.
+
+P06 implementation, automated verification and six refreshed captures complete. Final visual changes were verified by Codex. Independent student review of this latest revision is not claimed; Ece's earlier successful interaction report remains distinct. No commit or push performed for this refinement.
