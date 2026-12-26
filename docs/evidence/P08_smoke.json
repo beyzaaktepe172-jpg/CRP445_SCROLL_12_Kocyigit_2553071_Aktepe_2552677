@@ -1,0 +1,47 @@
+{
+  "smoke": [
+    {
+      "width": 320,
+      "overflow": false,
+      "controlsVisible": true,
+      "controlBottom": 524.984375,
+      "viewportHeight": 568,
+      "svg": true
+    },
+    {
+      "width": 375,
+      "overflow": false,
+      "controlsVisible": true,
+      "controlBottom": 731.625,
+      "viewportHeight": 780,
+      "svg": true
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "controlsVisible": true,
+      "controlBottom": 967.203125,
+      "viewportHeight": 1024,
+      "svg": true
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "controlsVisible": true,
+      "controlBottom": 844.625,
+      "viewportHeight": 900,
+      "svg": true
+    },
+    {
+      "width": 2560,
+      "overflow": false,
+      "controlsVisible": true,
+      "controlBottom": 1371.6875,
+      "viewportHeight": 1440,
+      "svg": true
+    }
+  ],
+  "keyboardHome": "0",
+  "textRoute": true,
+  "errors": []
+}

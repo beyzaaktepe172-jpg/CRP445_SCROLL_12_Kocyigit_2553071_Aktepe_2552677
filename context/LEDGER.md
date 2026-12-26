@@ -81,3 +81,10 @@ Both rulers share the smaller panel's pixels per metre, with thin #8BA4BC ticks 
 Chosen: borrow Lusion's emphasis on a deliberate visual stage and varying visual focus, using an editorial opening, light drafting field, strong anchor badge and a width-transfer marker. Keep the existing local fonts, palette, measured kerbs, data and equal-scale comparison. The drafting grid and window details are illustrative, not survey evidence. The transfer marker uses existing measured/proposed widths.
 Rejected: camera zoom on the measured section, copied portfolio assets, heavy 3D dependencies, autoplay loops and effects behind labels. The visual treatment must leave the ruler and reading route legible. Lusion reference: https://lusion.co/ (earlier accessible official text describes design, motion, 3D and interactive experiences); no claim of copying or fully reproducing its live effects.
 Verification: five-width browser/capture run, three-width full control run, offline, reduced-motion route and deterministic screenshots PASS. A font/caption layout race was detected and corrected. No P07 work.
+
+
+## P08 — local warning icon
+Chosen: preserve the layout and replace the cold fallback-font warning glyph with an inline SVG mask in currentColor.
+Rejected: rebuilding the control layout, changing fonts or hiding warnings. Those experiments did not reliably remove the task.
+Because: both final 4x CPU cold scrolls have zero long tasks; the warning remains visible offline at all five widths.
+Undo cost: low; restore the CSS pseudo-element, but the measured fallback delay can return.

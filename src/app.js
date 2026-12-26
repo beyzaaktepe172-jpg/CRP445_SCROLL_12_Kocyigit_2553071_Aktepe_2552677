@@ -195,13 +195,16 @@ function applyBeat(r) {
   dom.stage.classList.toggle('comparing', comparing);
   dom.stage.dataset.beat = r.id;
   dom.pair.hidden = dom.allocationControl.hidden = !comparing;
-  state.captionTop = dom.lede.parentElement.offsetTop;
   if (beat.claims && beat.claims.length) {
     dom.counterUnit.textContent = state.story.claims[beat.claims[0]].unit || '';
   }
 }
 
+let lastCaptionKey;
 function paintText(r) {
+  const key = r.id + ((r.id === 'b4' || r.id === 'b5') ? ':' + state.proposal.edge : '');
+  if (key === lastCaptionKey) return;
+  lastCaptionKey = key;
   const beat = state.beats[r.index];
   // A beat may print a claim, or nothing. If it prints nothing, the counter is
   // hidden rather than holding a stale number: a figure on screen must belong to
@@ -376,7 +379,11 @@ function setupAllocation() {
   updateDesign(state.model.preset(0));
 }
 
+let lastDesignKey;
 function updateDesign(proposal, message) {
+  const key = JSON.stringify([state.designIndex, proposal.widths, message, proposal.edited]);
+  if (key === lastDesignKey) return;
+  lastDesignKey = key;
   const { widths } = proposal;
   const to = dom.views[1];
   const { values, share } = state.model.describe(widths);

@@ -173,3 +173,20 @@ Codex used Fraction and Decimal to verify 610/9 % rounding to 68 %, reverse widt
 Prompt: Ece reported her calculator result and Beyza’s Excel formula/display, and asked to record them and complete P07.
 Student evidence: Ece — calculator, 12.2 ÷ 18 × 100, 67.777777 %, rounded 68 %. Beyza — Excel C2 =A2/B2, six-decimal percentage 67.777778 %, D2 zero-decimal percentage 68 %, as reported by Ece. No workbook inspection claimed.
 Result: both match the card at whole-percent precision. Updated HANDCHECK, P07 evidence, PLAN and TEAM. Codex reran vectors and full probe: PASS, 12/12. P07 marked complete; final student command/diff review remains unverified. No implementation change, commit/push or P08 work.
+
+
+## 2026-12-25 P08 performance
+
+User requested P07 status and execution of P08. Codex desktop app: measure cold-load bytes, 4x CPU, 30-second scroll and long tasks. Outcome: load 265,912 bytes PASS; full probe 12/12; 30-second scroll under 4x CPU FAIL due to 215 ms long task. Raw metrics and evidence saved. P08 remains incomplete pending attribution and retest. No student review or commit claimed.
+
+
+### P08 profiling follow-up
+User requested attribution, correction and retest, then continuation. Codex profiled CPU/timeline, isolated comparison/control layout and retained only safe unchanged-value guards. Multiple structural experiments failed the 100 ms gate and were removed. Final native 4x CPU scroll: 124 ms long task, no errors, 266,459 bytes. P08 remains FAIL; no student rerun, commit, push or P09 claimed. See P08 evidence.
+
+
+### P08 completion follow-up
+User requested continued repair and repeat measurement. Codex isolated the cold system-font fallback for the first warning triangle. Replaced its pseudo-element glyph with a local SVG mask, restored original group layout and removed unsuccessful structural experiments. Two cold native 30-second scrolls at 4x CPU: no long tasks, maximum frame intervals 50.0/50.1 ms, zero errors, 267,145-byte payload. Five viewport layouts, warnings, keyboard Home/Reset, text route and screenshots checked. Full probe 12/12; allocation tests 4/4. P08 recorded complete with student rerun/review pending. No commit/push or P09 work.
+
+
+### P08 final review and publication authorization
+Ece confirmed: driver Ece, reviewer Beyza. She reports checking the page, working functionality and correct measurements, and explicitly requests finalization, commit and GitHub push. Role/page review recorded as reported; automated tests attributed to Codex. No independent student command rerun invented. Commit title: P08: performance. P09 not started.

@@ -27,7 +27,7 @@ P01 driver: Beyza Aktepe; reviewer: Ece Koçyiğit (confirmed 2026-12-23). Ece i
 | P05 motion | Codex implementation assistance, student driver unconfirmed | Codex ran browser checks and gates. Independent student review and gate rerun pending. |
 | P06 craft | Codex implementation assistance, student driver unconfirmed | Codex ran browser checks and gates. Independent student review and gate rerun pending. |
 | P07 claim check | Ece Koçyiğit — reported calculator calculation; Codex documentation support | Beyza Aktepe — Excel calculation reported by Ece; student command/diff review unverified |
-| P08 performance | | |
+| P08 performance | Ece Koçyiğit — Codex implementation/profiling assistance | Beyza Aktepe — reviewer confirmed by Ece; Ece reports page and measurements checked; automated gates run by Codex |
 | P09 accessibility | | |
 | P10 harden | | |
 | P11 package | | |

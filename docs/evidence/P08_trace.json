@@ -1,0 +1,109 @@
+{
+  "note": "Historical failed diagnostic trial. Retained complete events over 15 ms; full raw trace archived locally at /private/tmp/crp445-p08-full-trace.json. Final results are P08_after.json and P08_confirm.json.",
+  "traceEvents": [
+    {
+      "args": {},
+      "cat": "disabled-by-default-devtools.timeline",
+      "dur": 17324,
+      "name": "RunTask",
+      "ph": "X",
+      "pid": 67468,
+      "tdur": 15277,
+      "tid": 12637553,
+      "ts": 778690077479,
+      "tts": 772652
+    },
+    {
+      "args": {},
+      "cat": "disabled-by-default-devtools.timeline",
+      "dur": 150494,
+      "name": "RunTask",
+      "ph": "X",
+      "pid": 67468,
+      "tdur": 141771,
+      "tid": 12637553,
+      "ts": 778710458588,
+      "tts": 17239774
+    },
+    {
+      "args": {
+        "data": {
+          "frame": "A483F886674F72D7A227952E12FF6D90",
+          "id": 2452
+        }
+      },
+      "cat": "devtools.timeline",
+      "dur": 142559,
+      "name": "FireAnimationFrame",
+      "ph": "X",
+      "pid": 67468,
+      "tdur": 134215,
+      "tid": 12637553,
+      "ts": 778710458720,
+      "tts": 17239897
+    },
+    {
+      "args": {
+        "data": {
+          "columnNumber": 31,
+          "frame": "A483F886674F72D7A227952E12FF6D90",
+          "functionName": "",
+          "isolate": "18043492800722895772",
+          "lineNumber": 162,
+          "sampleTraceId": 1929122182836824,
+          "scriptId": "3",
+          "url": "http://localhost:5498/src/app.js"
+        }
+      },
+      "cat": "devtools.timeline",
+      "dur": 142546,
+      "name": "FunctionCall",
+      "ph": "X",
+      "pid": 67468,
+      "tdur": 134203,
+      "tid": 12637553,
+      "ts": 778710458721,
+      "tts": 17239897
+    },
+    {
+      "args": {
+        "beginData": {
+          "dirtyObjects": 143,
+          "frame": "A483F886674F72D7A227952E12FF6D90",
+          "partialLayout": false,
+          "totalObjects": 173
+        },
+        "endData": {
+          "layoutRoots": [
+            {
+              "depth": 1,
+              "nodeId": 2,
+              "nodeName": "#document",
+              "quads": [
+                [
+                  0,
+                  0,
+                  1440,
+                  0,
+                  1440,
+                  900,
+                  0,
+                  900
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "cat": "devtools.timeline",
+      "dur": 125856,
+      "name": "Layout",
+      "ph": "X",
+      "pid": 67468,
+      "tdur": 118082,
+      "tid": 12637553,
+      "ts": 778710467608,
+      "tts": 17248532
+    }
+  ]
+}

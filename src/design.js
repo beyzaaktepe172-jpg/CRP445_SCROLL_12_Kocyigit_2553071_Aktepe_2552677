@@ -135,7 +135,8 @@ export function controls(root, model, change) {
   status.setAttribute('role', 'status');
   return (index, widths, message, edited) => {
     baseIndex = index;
-    select.selectedIndex = edited ? custom.index : baseIndex;
+    const selected = edited ? custom.index : baseIndex;
+    if (select.selectedIndex !== selected) select.selectedIndex = selected;
     const { values, share, targetLabels, warnings } = model.describe(widths);
     const purpose = ['Two-way traffic', 'Two-way cycling', 'Planting strip', 'Clear sidewalk'];
     inputs.forEach(({ input, value, feedback }, i) => {
@@ -143,9 +144,9 @@ export function controls(root, model, change) {
       const text = warnings[i] ? 'Warning: ' + note : note;
       feedback.classList.toggle('warning', warnings[i]);
       if (feedback.textContent !== text) feedback.textContent = text;
-      input.value = widths[i];
-      input.setAttribute('aria-valuetext', values[i]);
-      value.textContent = values[i];
+      if (input.valueAsNumber !== widths[i]) input.value = widths[i];
+      if (input.getAttribute('aria-valuetext') !== values[i]) input.setAttribute('aria-valuetext', values[i]);
+      if (value.textContent !== values[i]) value.textContent = values[i];
     });
     const note = message || 'Vehicle share: measured ' + model.measuredShare + ' / proposed ' + share;
     if (status.textContent !== note) status.textContent = note;
