@@ -1,0 +1,94 @@
+{
+  "tempDirectory": "/var/folders/dr/c32_n0ns1lbgprtxmnhy88d40000gn/T/crp445-p10-eEu2pa",
+  "originalsUnchanged": true,
+  "before": {
+    "story.json": "8348bce166e3610845a0a3043e45f4ec07d7feab981d4aa63d8c40601beaa44a",
+    "src/engine.js": "11921e200f9de6722d695e13f6d181bc1810a43eda1df61019d64c2557a128db",
+    "src/app.js": "b039a66741c261cc94cc4ae02921ed66e4f9c849430a2a35b440368cd12bbc4c",
+    "styles/stage.css": "095bbef0f66cd6eced0ca1b0a8ced56966bf3aa8760cd8b96091db85c996383f",
+    "reference/case_12.json": "07954f9ce2210e47ff28bef58207c331a58507896340f40e843eb61f2600bd78"
+  },
+  "after": {
+    "story.json": "8348bce166e3610845a0a3043e45f4ec07d7feab981d4aa63d8c40601beaa44a",
+    "src/engine.js": "11921e200f9de6722d695e13f6d181bc1810a43eda1df61019d64c2557a128db",
+    "src/app.js": "b039a66741c261cc94cc4ae02921ed66e4f9c849430a2a35b440368cd12bbc4c",
+    "styles/stage.css": "095bbef0f66cd6eced0ca1b0a8ced56966bf3aa8760cd8b96091db85c996383f",
+    "reference/case_12.json": "07954f9ce2210e47ff28bef58207c331a58507896340f40e843eb61f2600bd78"
+  },
+  "results": [
+    {
+      "name": "source",
+      "probeExit": 2,
+      "probe": "\nCRP445 — The Long Scroll · repository probe\npath  /private/var/folders/dr/c32_n0ns1lbgprtxmnhy88d40000gn/T/crp445-p10-eEu2pa/source\ncase  12\n────────────────────────────────────────────────────────────────────────\n  6  FAIL  story.json validates and covers the scroll       claim street.vehicle_share: no source\n  7  PASS  the engine is deterministic                      8 probes stable\n  8  PASS  the card vectors resolve                         3 vectors match case 12\n  9  FAIL  every claim has a value, unit and source         claim street.vehicle_share: no source\n 10  PASS  reduced motion keeps the argument                reduced-motion block and text route present\n 11  PASS  no remote runtime dependency                     no remote URLs in code or markup\n 12  PASS  asset budget and basic accessibility             55 kB of source\n────────────────────────────────────────────────────────────────────────\n2 check(s) failed.\nfatal: not a git repository (or any of the parent directories): .git\n",
+      "result": {
+        "title": "This page cannot start",
+        "message": "story.json failed the claims audit:\n- claim street.vehicle_share: no source",
+        "visible": true
+      },
+      "errors": [],
+      "restore": {
+        "probeExit": 0,
+        "title": "Cold open"
+      }
+    },
+    {
+      "name": "end",
+      "probeExit": 2,
+      "probe": "\nCRP445 — The Long Scroll · repository probe\npath  /private/var/folders/dr/c32_n0ns1lbgprtxmnhy88d40000gn/T/crp445-p10-eEu2pa/end\ncase  12\n────────────────────────────────────────────────────────────────────────\n  6  FAIL  story.json validates and covers the scroll       last beat must end at 1\n  7  PASS  the engine is deterministic                      8 probes stable\n  8  PASS  the card vectors resolve                         3 vectors match case 12\n  9  FAIL  every claim has a value, unit and source         last beat must end at 1\n 10  PASS  reduced motion keeps the argument                reduced-motion block and text route present\n 11  PASS  no remote runtime dependency                     no remote URLs in code or markup\n 12  PASS  asset budget and basic accessibility             55 kB of source\n────────────────────────────────────────────────────────────────────────\n2 check(s) failed.\nfatal: not a git repository (or any of the parent directories): .git\n",
+      "result": {
+        "title": "This page cannot start",
+        "message": "story.json failed the claims audit:\n- last beat must end at 1",
+        "visible": true
+      },
+      "errors": [],
+      "restore": {
+        "probeExit": 0,
+        "title": "Cold open"
+      }
+    },
+    {
+      "name": "missing",
+      "probeExit": 4,
+      "probe": "\nCRP445 — The Long Scroll · repository probe\npath  /private/var/folders/dr/c32_n0ns1lbgprtxmnhy88d40000gn/T/crp445-p10-eEu2pa/missing\ncase  unknown\n────────────────────────────────────────────────────────────────────────\n  6  FAIL  story.json validates and covers the scroll       story.json is not JSON: Unexpected end of JSON input\n  7  FAIL  the engine is deterministic                      no engine or no story\n  8  FAIL  the card vectors resolve                         no engine or no story\n  9  FAIL  every claim has a value, unit and source         no engine or no story\n 10  PASS  reduced motion keeps the argument                reduced-motion block and text route present\n 11  PASS  no remote runtime dependency                     no remote URLs in code or markup\n 12  PASS  asset budget and basic accessibility             53 kB of source\n────────────────────────────────────────────────────────────────────────\n4 check(s) failed.\nfatal: not a git repository (or any of the parent directories): .git\n",
+      "result": {
+        "title": "This page cannot start",
+        "message": "Failed to fetch dynamically imported module: http://localhost:5497/story.json",
+        "visible": true
+      },
+      "errors": [],
+      "restore": {
+        "probeExit": 0,
+        "title": "Cold open"
+      }
+    },
+    {
+      "name": "motion",
+      "probeExit": 0,
+      "probe": "\nCRP445 — The Long Scroll · repository probe\npath  /private/var/folders/dr/c32_n0ns1lbgprtxmnhy88d40000gn/T/crp445-p10-eEu2pa/motion\ncase  12\n────────────────────────────────────────────────────────────────────────\n  6  PASS  story.json validates and covers the scroll       6 beats, 4 claims\n  7  PASS  the engine is deterministic                      8 probes stable\n  8  PASS  the card vectors resolve                         3 vectors match case 12\n  9  PASS  every claim has a value, unit and source         4 claims carry a source\n 10  PASS  reduced motion keeps the argument                reduced-motion block and text route present\n 11  PASS  no remote runtime dependency                     no remote URLs in code or markup\n 12  PASS  asset budget and basic accessibility             55 kB of source\n────────────────────────────────────────────────────────────────────────\nAll checks pass.\nfatal: not a git repository (or any of the parent directories): .git\n",
+      "result": {
+        "text": true,
+        "claims": "share of street width for vehicles\n68 %\nMeasured cross-sections, ten streets, share of right-of-way width\nhypothetical width returned to other uses\n1 m\nIllustrative transfer from the measured moving lane in The trade\nright-of-way width\n18.0 m\nMeasured kerb to kerb, ten streets\nmoving lane width\n12.2 m\nMeasured cross-section\nwidth for other uses\n5.8 m\nDerived from Measured kerb to kerb, ten streets and the vehicle allocation"
+      },
+      "errors": [],
+      "restore": {
+        "probeExit": 0,
+        "title": "Cold open"
+      }
+    },
+    {
+      "name": "rename",
+      "probeExit": 2,
+      "probe": "\nCRP445 — The Long Scroll · repository probe\npath  /private/var/folders/dr/c32_n0ns1lbgprtxmnhy88d40000gn/T/crp445-p10-eEu2pa/rename\ncase  12\n────────────────────────────────────────────────────────────────────────\n  6  FAIL  story.json validates and covers the scroll       story.anchor \"street.vehicle_share\" is not in claims; printed claim \"street.vehicle_share\" is not defined\n  7  PASS  the engine is deterministic                      8 probes stable\n  8  PASS  the card vectors resolve                         3 vectors match case 12\n  9  FAIL  every claim has a value, unit and source         story.anchor \"street.vehicle_share\" is not in claims; printed claim \"street.vehicle_share\" is not defined\n 10  PASS  reduced motion keeps the argument                reduced-motion block and text route present\n 11  PASS  no remote runtime dependency                     no remote URLs in code or markup\n 12  PASS  asset budget and basic accessibility             55 kB of source\n────────────────────────────────────────────────────────────────────────\n2 check(s) failed.\nfatal: not a git repository (or any of the parent directories): .git\n",
+      "result": {
+        "title": "This page cannot start",
+        "message": "story.json failed the claims audit:\n- story.anchor \"street.vehicle_share\" is not in claims\n- printed claim \"street.vehicle_share\" is not defined",
+        "visible": true
+      },
+      "errors": [],
+      "restore": {
+        "probeExit": 0,
+        "title": "Cold open"
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "method": "stateless process; only ANTI_AMNESIA.md read; repeated after finalization",
+  "result": {
+    "port": "localhost:5412",
+    "claim": "street.vehicle_share = 68 %",
+    "current": "P10 finalized; Ece reports the page checked and working.",
+    "firstUnchecked": "P11 package (NOT_RUN; do not start automatically)."
+  },
+  "pass": true
+}

@@ -201,3 +201,14 @@ Codex fixed Escape and focus transfer, supplied the existing team counter-argume
 
 ### P09 finalization and publication authorization
 Ece reports: checked the page, everything works; requests P09 completion, commit and GitHub push. Driver Ece/reviewer Beyza preserved. Page review recorded as reported; automated commands remain attributed to Codex, without claiming an independent student command rerun. Commit title: P09: accessibility. P10 not started.
+
+
+## 2026-12-25 P10 harden
+User requested P10, driver Ece/reviewer Beyza, delegating executable tests/fixes to Codex and reserving final review. Test five specified failure modes in disposable copies, update recovery/cold-start instructions, run gates. No partner drill or fresh-agent session claimed. Results pending.
+
+### P10 technical result
+Five disposable-copy browser/probe scenarios passed their expected outcomes; originals unchanged by hash. Updated stale recovery instructions. Stateless recovery-file extraction performed separately; not a fresh agent or student drill. Full gates recorded in P10 evidence. Driver Ece/reviewer Beyza; final human review pending. No implementation change, commit/push or P11 work.
+
+
+### P10 finalization and publication authorization
+Ece reports checking the page and everything working, and explicitly requests P10 completion, commit and GitHub push. Driver Ece/reviewer Beyza retained. Automated tests remain attributed to Codex; no separate fresh-agent session, partner-out-of-room drill or student terminal rerun is invented. Commit: P10: harden. P11 not started.

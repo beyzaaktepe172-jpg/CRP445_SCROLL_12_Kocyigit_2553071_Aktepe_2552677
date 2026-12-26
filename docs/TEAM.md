@@ -29,7 +29,7 @@ P01 driver: Beyza Aktepe; reviewer: Ece Koçyiğit (confirmed 2026-12-23). Ece i
 | P07 claim check | Ece Koçyiğit — reported calculator calculation; Codex documentation support | Beyza Aktepe — Excel calculation reported by Ece; student command/diff review unverified |
 | P08 performance | Ece Koçyiğit — Codex implementation/profiling assistance | Beyza Aktepe — reviewer confirmed by Ece; Ece reports page and measurements checked; automated gates run by Codex |
 | P09 accessibility | Ece Koçyiğit — delegated implementation/checks to Codex | Beyza Aktepe — assigned reviewer; Ece reports final page check PASS. Codex performed browser/AX/contrast/keyboard tests |
-| P10 harden | | |
+| P10 harden | Ece Koçyiğit — delegated fault tests/recovery updates to Codex | Beyza Aktepe — assigned reviewer; Ece reports final page check PASS; Codex performed automated/browser checks |
 | P11 package | | |
 
 The rotation is not a formality: the person who did **not** write a phase runs

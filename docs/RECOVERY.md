@@ -1,50 +1,69 @@
-# docs/RECOVERY.md
+# P10 recovery — technical PASS
 
-<!--
-WHAT WE BROKE, AND WHAT WE LEARNED. Evidence, not narrative. Four lines minimum;
-the checker counts non-empty lines, and a heading is not evidence.
+Driver Ece Koçyiğit; assigned reviewer Beyza Aktepe. Tests performed by Codex at Ece's request; Ece reports checking the page and everything working; commit/push authorized.
 
-Write this in P10 when you break the page on purpose, and again after any real
-failure you fixed.
--->
+All faults were induced in disposable filesystem copies under the path in P10_faults.json. The originals were never changed; before/after SHA-256 hashes of story, engine, renderer, stylesheet and card are identical. No deliberate fault remains in the working project.
 
-Status: NOT_RUN (P10). No failures have been deliberately induced yet.
+## Remove anchor source
 
-## Failure 1 — , in one line
+Observed browser output:
 
-**How we broke it:** the exact edit or command.
+```text
+story.json failed the claims audit:
+- claim street.vehicle_share: no source
+```
 
-**What we saw:** the error, the blank scene, the wrong number. Quote it.
+Checks 6–12 exit: 2. Uncaught page errors: 0. Recovery: restore the valid field/file from the unmodified original copy, then rerun vectors and full probe. Existing startup audit catches the fault and the page displays the reason; no new runtime guard was necessary. The valid JSON was actually restored in this copy; browser reload returned Cold open and checks 6–12 exited 0.
 
-**What fixed it:** the change, and where.
+## Set last beat end to 0.98
 
-**What we changed so it cannot happen again:** a test, a guard, a comment, or a
-line in `AGENTS.md`.
+Observed browser output:
 
----
+```text
+story.json failed the claims audit:
+- last beat must end at 1
+```
 
-## Failure 2 — 
+Checks 6–12 exit: 2. Uncaught page errors: 0. Recovery: restore the valid field/file from the unmodified original copy, then rerun vectors and full probe. Existing startup audit catches the fault and the page displays the reason; no new runtime guard was necessary. The valid JSON was actually restored in this copy; browser reload returned Cold open and checks 6–12 exited 0.
 
-**How we broke it:**
+## Remove story.json
 
-**What we saw:**
+Observed browser output:
 
-**What fixed it:**
+```text
+Failed to fetch dynamically imported module: http://localhost:5497/story.json
+```
 
-**What we changed so it cannot happen again:**
+Checks 6–12 exit: 4. Uncaught page errors: 0. Recovery: restore the valid field/file from the unmodified original copy, then rerun vectors and full probe. Existing startup audit catches the fault and the page displays the reason; no new runtime guard was necessary. The valid JSON was actually restored in this copy; browser reload returned Cold open and checks 6–12 exited 0.
 
----
+## Turn reduced motion off; use text toggle
 
-## The five-minute drill
+Observed browser output:
 
-Do this at the end of P10, with one person out of the room:
+```text
+Text route opened; 68 % and the original source remain visible.
+```
 
-1. Open a fresh session in the folder.
-2. Ask it: "what is the claim, what port, and which phase?"
-3. It must name all three from `context/ANTI_AMNESIA.md` alone.
-4. Run `node tools/probe.mjs .` and `node tools/vectors.mjs`.
-5. Write the result here.
+Checks 6–12 exit: 0. Uncaught page errors: 0. Recovery: both reading routes remain available independently of OS motion preference; the valid JSON was recopied and browser reload/checks 6–12 passed.
 
-| date | who ran it | claim named | port named | phase named | probe |
-|---|---|---|---|---|---|
-| | | | | | |
+## Rename anchor key without updating references
+
+Observed browser output:
+
+```text
+story.json failed the claims audit:
+- story.anchor "street.vehicle_share" is not in claims
+- printed claim "street.vehicle_share" is not defined
+```
+
+Checks 6–12 exit: 2. Uncaught page errors: 0. Recovery: restore the valid field/file from the unmodified original copy, then rerun vectors and full probe. Existing startup audit catches the fault and the page displays the reason; no new runtime guard was necessary. The valid JSON was actually restored in this copy; browser reload returned Cold open and checks 6–12 exited 0.
+
+## Cold-start instructions
+
+ANTI_AMNESIA.md previously said P01 was next; corrected to the live port, claim, source and P10/P11 boundary. A separate stateless process reads only that file and extracts the required facts; P10_coldstart.json records the output. This is an automated recovery-file check, not a fresh AI-agent session or a partner-out-of-room drill.
+
+## Five-minute human drill — not independently observed
+
+Open the project with only ANTI_AMNESIA.md; state port/claim/current state; compare with PLAN. Run vectors and probe in a terminal and review the failure table. The user has delegated technical execution, so no student terminal run or absent-partner exercise is fabricated.
+
+Final original-project gates: vectors PASS, full probe 12/12, allocation tests 4/4. No implementation changes or P11 work. Finalization and commit/push explicitly authorized by Ece.

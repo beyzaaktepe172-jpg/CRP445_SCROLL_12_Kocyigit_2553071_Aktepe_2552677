@@ -1,60 +1,36 @@
-# context/ANTI_AMNESIA.md
+# Recovery — Case 12
 
-<!--
-RECOVERY PROTOCOL. Not a log. The shortest path from "fresh agent, no context"
-to "agent that can work here".
+- Port: localhost:5412
+- Claim: street.vehicle_share = 68 %
+- Source: Measured cross-sections, ten streets, share of right-of-way width
+- Current: P10 finalized; Ece reports the page checked and working.
+- First unchecked phase: P11 package (NOT_RUN; do not start automatically).
 
-Target: forty lines. Check ten and the demo rely on this file being true. If a
-stranger cannot say the three sentences below back to you after reading it, the
-file is incomplete — fix the file, not the stranger.
+Read only these first:
+1. AGENTS.md — non-negotiables and commands.
+2. context/PLAN.md — verify the live phase before acting.
+3. docs/SPEC.md — fixed card boundary.
+4. context/LEDGER.md — decisions before changing them.
 
-Delete the CAPITALS and the examples, put your own values in.
--->
+The argument lives in story.json; engine.js resolves, app.js displays.
+All story figures use formatClaim(), including the readable route.
+Measured total and vehicle width are card inputs; proposals are hypothetical.
+Never add a dataset, change the fixed beats or edit a checker to pass a test.
+The local JSON import is permitted; no external runtime dependency is allowed.
 
-## Read in this order
+Run from the project folder:
+- node tools/serve.mjs — local page, no build step.
+- node tools/vectors.mjs — expect All vectors pass.
+- node tools/probe.mjs . — expect 12/12, exit 0.
+- node --test tests/allocation.mjs — allocation regression tests.
 
-1. `AGENTS.md` — the constitution, one page
-2. `context/PLAN.md` — the first unchecked box is where we are
-3. `context/LEDGER.md` — why it is built this way
-4. `docs/SPEC.md` — the card's boundary
-5. The three sentences below
+If startup fails, read the visible error; do not invent a number or hide it.
+See docs/RECOVERY.md for source/end/JSON/key faults and text-route recovery.
+Preserve local edits before replacing files; fix the named field against the card.
+Rerun vectors and full probe after restoring a valid dataset.
+The no-motion route is complete and reachable by skip link or Read as text.
+Escape returns from it to the visible stage toggle.
 
-Do **not** read `MEMORY.md` or `PROMPTS.md` first. They are long and they will
-tell you about phases we have finished.
-
-## The three sentences you must be able to say back
-
-- This page runs on **localhost:5412** and serves one document plus one module.
-- The claim is **street.vehicle_share = 68 %**, and its source line says
-  **Measured cross-sections, ten streets, share of right-of-way width**.
-- P00 scaffold prepared; P01 is next after student review and the P00 commit.
-
-## If you cannot say them back
-
-The file is incomplete. Rewrite it before writing code:
-
-1. Find the port: `AGENTS.md`, then `tools/serve.mjs`.
-2. Find the claim: `story.json`, the object `story.anchor` names.
-3. Find the phase: the first `- [ ]` in `context/PLAN.md`.
-
-## What you may not do without reading LEDGER.md first
-
-- change the anchor claim's value or its source
-- change a beat's `start` or `end`
-- add a second data source
-- add a dependency, a font, or a remote URL
-- rename a field that `tools/probe.mjs` reads: `beats`, `claims`, `anchor`,
-  `schema`, or any field inside a claim
-
-## The two commands that tell you where you stand
-
-```
-node tools/vectors.mjs     # the card's three vectors; ends with "All vectors pass."
-node tools/probe.mjs .     # the twelve checks; exit code 0 is a clean pass
-```
-
-## If a command fails and you do not know why
-
-Read the failure line, not the stack. `probe.mjs` names the check, the file and
-the field. That is usually enough. If it is not, `--json` gives the same
-information in a form you can search.
+P08/P09 are committed. P10 finalized with commit/push authorization; see Git history.
+Driver Ece; reviewer Beyza. Automated/browser tests were executed by Codex.
+Fresh-agent and partner-out-of-room drills have not been claimed performed.
