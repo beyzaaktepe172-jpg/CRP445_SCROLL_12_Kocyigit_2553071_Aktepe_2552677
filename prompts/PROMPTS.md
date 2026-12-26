@@ -190,3 +190,14 @@ User requested continued repair and repeat measurement. Codex isolated the cold 
 
 ### P08 final review and publication authorization
 Ece confirmed: driver Ece, reviewer Beyza. She reports checking the page, working functionality and correct measurements, and explicitly requests finalization, commit and GitHub push. Role/page review recorded as reported; automated tests attributed to Codex. No independent student command rerun invented. Commit title: P08: performance. P09 not started.
+
+
+## 2026-12-25 P09 accessibility
+User requested P09, driver Ece/reviewer Beyza, delegating executable checks to Codex and retaining final review. Scope: keyboard, focus, contrast, accessibility tree, reduced motion and mobile/text route. Actual results pending; no student execution claimed.
+
+### P09 result
+Codex fixed Escape and focus transfer, supplied the existing team counter-argument/model boundary in the text route, and completed keyboard/AX/contrast/reduced-motion/mobile checks. Raw evidence and AUDIT saved. Full probe 12/12 and allocation tests 4/4. Driver Ece; assigned reviewer Beyza. Student final review remains pending; no student execution, commit, push or P10 claimed.
+
+
+### P09 finalization and publication authorization
+Ece reports: checked the page, everything works; requests P09 completion, commit and GitHub push. Driver Ece/reviewer Beyza preserved. Page review recorded as reported; automated commands remain attributed to Codex, without claiming an independent student command rerun. Commit title: P09: accessibility. P10 not started.

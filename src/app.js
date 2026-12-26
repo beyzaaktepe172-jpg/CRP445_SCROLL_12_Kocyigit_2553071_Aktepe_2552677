@@ -141,6 +141,11 @@ function onScroll() {
 }
 
 function onKey(e) {
+  if (e.key === 'Escape' && state.textMode) {
+    e.preventDefault();
+    setTextMode(false);
+    return;
+  }
   if (state.textMode || e.target.closest?.('input, button, a, select, textarea')) return;
   const jump = e.key === 'ArrowDown' || e.key === 'PageDown' ? 1
     : e.key === 'ArrowUp' || e.key === 'PageUp' ? -1 : 0;
@@ -645,6 +650,11 @@ function buildTextRoute(story) {
   }
 
   dom.textSources.textContent = story.sources || '';
+  const explanation = document.createElement('p');
+  explanation.textContent = 'The measured allocation prioritizes vehicles. A transport planner may object that taking vehicle space could cause congestion. This width-only model cannot predict traffic outcomes; the proposals demonstrate a choice about sharing a fixed street width, not a traffic forecast.';
+  explanation.id = 'argument-limit';
+  dom.stage.setAttribute('aria-describedby', explanation.id);
+  dom.textSources.after(explanation);
 }
 
 function buildRail(story) {
@@ -664,6 +674,12 @@ function setTextMode(on, opts = {}) {
   dom.toggle.textContent = on ? 'Read as scroll' : 'Read as text';
   dom.textRoute.hidden = !on;
   dom.stage.style.display = on ? 'none' : '';
+  if (on) {
+    dom.textRoute.tabIndex = -1;
+    dom.textRoute.focus({ preventScroll: true });
+  } else {
+    dom.toggle.focus({ preventScroll: true });
+  }
   document.querySelector('.rail').hidden = on;
   const spacer = document.querySelector('.spacer');
   if (spacer) spacer.style.display = on ? 'none' : '';

@@ -1,72 +1,39 @@
-# docs/AUDIT.md
+# Accessibility audit — P09
 
-<!--
-THE PAGE, AUDITED BY SOMEBODY WHO DID NOT BUILD IT. Four lines minimum; a
-heading is not evidence.
+Driver: Ece Koçyiğit. Assigned reviewer: Beyza Aktepe. All observations below are Codex browser/AX-inspector checks delegated by Ece; Ece reports final page review PASS and working functionality. No student test execution is invented.
 
-Run this in P09 or P10, with the other member of the pair as the auditor. The
-auditor opens the page and writes what they see, not what they were told.
--->
+## Text route
 
-## Pass one — the text route only
+- Claim: vehicles receive 68 % of measured street width; not a trip or population share.
+- Unit: percent of kerb-to-kerb width. Source: Measured cross-sections, ten streets, share of right-of-way width.
+- Closing answer: measured allocation prioritizes vehicles; alternative allocations illustrate a choice about sharing fixed width.
+- Counter-argument: taking vehicle space may cause congestion. Response/limit: the width-only model is not a traffic forecast. This explanation comes from the existing team interview, not a new dataset.
+- Same six original beat sentences retained; claim values/units/source lines match story.json. The text route includes the counter-argument/model boundary; the main stage references that explanation through aria-describedby.
 
-Open the page with the text toggle, read it once, and answer without looking at
-the scroll:
+## Keyboard and focus — PASS
 
-| question | answer |
-|---|---|
-| what is the claim? | |
-| what is the unit? | |
-| where does the source line say it came from? | |
-| what does the last beat answer? | |
-| is there a counter-argument, and what is it? | |
+First Tab reaches the skip link. Enter opens the text route and focuses story-text. Escape returns to the stage and text-toggle. All visible interactive controls are reachable by Tab: scenario select, Reset, four ranges, route toggle. Focus indicators are solid 2 px outlines. Focus cycles out normally; no trap. Range Home=0, End=18, ArrowLeft=17.9. The reduced-motion text control also accepts Home=0.
 
-If any answer is "I could not tell", the text route is incomplete.
+## Accessibility inspection — PASS
 
-## Pass two — motion on, sound off, keyboard only
+Chrome CDP Accessibility.getFullAXTree (inspector, not a claimed human screen-reader session). Scenario select has an accessible name. All four sliders have distinct names and exposed numeric values; reset/toggle buttons are named. Canvas is decorative/aria-hidden, with accessible claims and route supplied by DOM. Six beat headings/sentences and the claim sources remain in the reduced-motion text route.
 
-Unplug the mouse. Tab through the page and stop when you think you are in the
-right place.
+## Contrast — PASS
 
-| check | result |
-|---|---|
-| the first Tab reaches the skip link | |
-| the skip link reaches the text route | |
-| every interactive control is reachable | |
-| focus is always visible | |
-| Escape returns from the text route to the scroll | |
-| nothing traps the focus | |
+Computed visible text colours against their actual solid backgrounds: ink/paper 11.98:1, accent/paper 4.79:1, warning/paper 5.37:1. Text and stage routes have no tested contrast failures (body threshold 4.5:1; large type 3:1). Chapter-rail names are intentionally indented/clipped, not rendered text on the coloured marker; they are excluded from visible-text contrast checks. Markers use colour plus width, not colour alone. The luminance inspection is a computed-colour check, not an image pixel or native-widget theme certification.
 
-## Pass three — 375 px, one thumb
+## Responsive and reduced motion — PASS
 
-| check | result |
-|---|---|
-| no horizontal scroll | |
-| the chapter title does not clip | |
-| the claim is legible without zoom | |
-| the text route is usable one-handed | |
-| the six captures at 375 px are readable | |
+Tested 320×568, 375×780, 768×1024, 1440×900, 2560×1440: no horizontal overflow; measured 68 % remains visible. OS reduced-motion emulation followed by reload opens the full text route with six beats, claims and identical source; no animation required. Current P08 desktop/mobile captures were already visually reviewed; P09 introduces no stage-layout or palette changes.
 
-## Pass four — the numbers
+## Claim audit
 
-Open `story.json` beside the page. For each printed number:
+| Claim | Value | Unit/source matches |
+|---|---|---|
+| street.vehicle_share | 68 % | yes |
+| street.row_m | 18.0 m | yes |
+| street.lane_m | 12.2 m | yes |
+| street.transfer_m | 1 m | yes; hypothetical transfer |
+| derived other width | 5.8 m | yes; derived from measured total/vehicle width |
 
-| printed on the page | claim key | value matches | unit matches | source present |
-|---|---|---|---|---|
-| | | | | |
-| | | | | |
-| | | | | |
-
-Any row with a "no" is a check-nine failure, and it is the finding of the audit.
-
-## The verdict
-
-Status: NOT_RUN (P09/P10).
-
-
-
-**What we are fixing before P11:** three things, in order.
-
-1.
-2.
-3.
+Verdict: P09 technical implementation and delegated checks PASS. Ece reports checking the page and all functions working; finalization and publication explicitly authorized. Assigned reviewer Beyza retained; separate command execution remains attributed to Codex. P10 not started.

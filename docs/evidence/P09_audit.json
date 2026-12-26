@@ -1,0 +1,271 @@
+{
+  "firstTab": "skip",
+  "skip": {
+    "text": true,
+    "focus": "story-text"
+  },
+  "text": "THE SAME ARGUMENT, WITHOUT MOTION\n\nStreet Width Is a Policy\n\nWho is the street actually for?\n\nCold open\nOne street, measured, at eight in the morning.\nThe section\nKerb to kerb, in metres, nothing hidden.\n18.0 m · right-of-way width · Measured kerb to kerb, ten streets\nThe budget\nWidth is allocated before anybody argues.\n12.2 m · moving lane width · Measured cross-section. Other uses 5.8 m\nThe number\nSixty-eight per cent to the moving lane.\n68 % · share of street width for vehicles · Measured cross-sections, ten streets, share of right-of-way width\nThe trade\nGive a metre back. Show what changes.\n1 m · hypothetical width returned to other uses · Illustrative transfer from the measured moving lane in The trade. Initial transfer example · Vehicles 11.2 m · Other uses 6.8 m\nCoda\nNobody decided this street. It accumulated.\nshare of street width for vehicles\n68 %\nMeasured cross-sections, ten streets, share of right-of-way width\nhypothetical width returned to other uses\n1 m\nIllustrative transfer from the measured moving lane in The trade\nright-of-way width\n18.0 m\nMeasured kerb to kerb, ten streets\nmoving lane width\n12.2 m\nMeasured cross-section\nwidth for other uses\n5.8 m\nDerived from Measured kerb to kerb, ten streets and the vehicle allocation\n\nRight-of-way sections from ten streets, measured kerb to kerb, with mode share.\n\nThe measured allocation prioritizes vehicles. A transport planner may object that taking vehicle space could cause congestion. This width-only model cannot predict traffic outcomes; the proposals demonstrate a choice about sharing a fixed street width, not a traffic forecast.\n\nExplore hypothetical widths\n\nThese project targets assume two-way bus and truck traffic, two-way cycling, a separate planting strip and one clear sidewalk. Warnings allow further edits. Each slider shares the remaining width proportionally among the other uses. Manual edits create a Custom Scenario. Reset restores the last selected design.\n\nBalanced Street\nPedestrian Priority\nCycling Priority\nCustom Scenario\n18.0 m\nReset\nVehicles\n6.7 m\nTwo-way traffic target 6.7 m\nCyclists\n3.5 m\nTwo-way cycling target 3 m\nPlanting\n2.5 m\nPlanting strip target 1.5 m\nPedestrians\n5.3 m\nClear sidewalk target 2 m\nVehicle share: measured 68 % / proposed 37 %\nBack to the scroll",
+  "escape": {
+    "text": false,
+    "focus": "text-toggle"
+  },
+  "tabs": [
+    {
+      "tag": "BODY",
+      "name": "\n\nSkip the animation and read the story\n\n\n\n  Cold ",
+      "outline": "none",
+      "width": "3px"
+    },
+    {
+      "tag": "A",
+      "name": "Skip the animation and read the story",
+      "outline": "solid",
+      "width": "2px"
+    },
+    {
+      "tag": "SELECT",
+      "name": "Hypothetical design scenario",
+      "outline": "solid",
+      "width": "2px"
+    },
+    {
+      "tag": "BUTTON",
+      "name": "Reset selected scenario",
+      "outline": "solid",
+      "width": "2px"
+    },
+    {
+      "tag": "INPUT",
+      "name": "Vehicles width in metres",
+      "outline": "solid",
+      "width": "2px"
+    },
+    {
+      "tag": "INPUT",
+      "name": "Cyclists width in metres",
+      "outline": "solid",
+      "width": "2px"
+    },
+    {
+      "tag": "INPUT",
+      "name": "Planting width in metres",
+      "outline": "solid",
+      "width": "2px"
+    },
+    {
+      "tag": "INPUT",
+      "name": "Pedestrians width in metres",
+      "outline": "solid",
+      "width": "2px"
+    },
+    {
+      "tag": "BUTTON",
+      "name": "Read as text",
+      "outline": "solid",
+      "width": "2px"
+    },
+    {
+      "tag": "BODY",
+      "name": "\n\nSkip the animation and read the story\n\n\n\n  Cold ",
+      "outline": "none",
+      "width": "3px"
+    },
+    {
+      "tag": "A",
+      "name": "Skip the animation and read the story",
+      "outline": "solid",
+      "width": "2px"
+    },
+    {
+      "tag": "SELECT",
+      "name": "Hypothetical design scenario",
+      "outline": "solid",
+      "width": "2px"
+    }
+  ],
+  "home": "0",
+  "end": "18",
+  "left": "17.9",
+  "ax": [
+    {
+      "role": "heading",
+      "name": "The trade"
+    },
+    {
+      "role": "heading",
+      "name": "Measured 68 % vehicles"
+    },
+    {
+      "role": "heading",
+      "name": "Proposed 99 % vehicles"
+    },
+    {
+      "role": "combobox",
+      "name": "Hypothetical design scenario",
+      "value": "Custom Scenario"
+    },
+    {
+      "role": "button",
+      "name": "Reset selected scenario"
+    },
+    {
+      "role": "status",
+      "name": ""
+    },
+    {
+      "role": "button",
+      "name": "Read as text"
+    },
+    {
+      "role": "slider",
+      "name": "Vehicles width in metres",
+      "value": 17.899999618530273
+    },
+    {
+      "role": "status",
+      "name": ""
+    },
+    {
+      "role": "slider",
+      "name": "Cyclists width in metres",
+      "value": 0.10000000149011612
+    },
+    {
+      "role": "status",
+      "name": ""
+    },
+    {
+      "role": "slider",
+      "name": "Planting width in metres",
+      "value": 0
+    },
+    {
+      "role": "status",
+      "name": ""
+    },
+    {
+      "role": "slider",
+      "name": "Pedestrians width in metres",
+      "value": 0
+    },
+    {
+      "role": "status",
+      "name": ""
+    }
+  ],
+  "contrast": {
+    "pairs": [
+      {
+        "color": "rgb(25, 44, 84)",
+        "background": [
+          230,
+          241,
+          250
+        ],
+        "ratio": 11.981452759512138,
+        "required": 4.5
+      },
+      {
+        "color": "rgb(25, 44, 84)",
+        "background": [
+          230,
+          241,
+          250
+        ],
+        "ratio": 11.981452759512138,
+        "required": 3
+      },
+      {
+        "color": "rgb(72, 107, 151)",
+        "background": [
+          230,
+          241,
+          250
+        ],
+        "ratio": 4.790790441619692,
+        "required": 3
+      },
+      {
+        "color": "rgb(163, 69, 11)",
+        "background": [
+          230,
+          241,
+          250
+        ],
+        "ratio": 5.369195504985158,
+        "required": 4.5
+      }
+    ],
+    "failures": []
+  },
+  "mobile": [
+    {
+      "width": 320,
+      "overflow": false,
+      "claim": "68 %"
+    },
+    {
+      "width": 375,
+      "overflow": false,
+      "claim": "68 %"
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "claim": "68 %"
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "claim": "68 %"
+    },
+    {
+      "width": 2560,
+      "overflow": false,
+      "claim": "68 %"
+    }
+  ],
+  "reduced": {
+    "visible": true,
+    "beats": 6,
+    "text": "share of street width for vehicles68 %Measured cross-sections, ten streets, share of right-of-way widthhypothetical width returned to other uses1 mIllustrative transfer from the measured moving lane in The traderight-of-way width18.0 mMeasured kerb to kerb, ten streetsmoving lane width12.2 mMeasured cross-sectionwidth for other uses5.8 mDerived from Measured kerb to kerb, ten streets and the vehicle allocation",
+    "focus": "story-text"
+  },
+  "textContrast": {
+    "pairs": [
+      {
+        "color": "rgb(25, 44, 84)",
+        "background": [
+          230,
+          241,
+          250
+        ],
+        "ratio": 11.981452759512138,
+        "required": 4.5
+      },
+      {
+        "color": "rgb(25, 44, 84)",
+        "background": [
+          230,
+          241,
+          250
+        ],
+        "ratio": 11.981452759512138,
+        "required": 3
+      },
+      {
+        "color": "rgb(72, 107, 151)",
+        "background": [
+          230,
+          241,
+          250
+        ],
+        "ratio": 4.790790441619692,
+        "required": 3
+      }
+    ],
+    "failures": []
+  },
+  "reducedControl": "0",
+  "errors": []
+}
